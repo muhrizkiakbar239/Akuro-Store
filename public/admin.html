@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — AKURO</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=42">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <div><p class="eyebrow">AKURO / ADMIN</p><h1>Panel toko</h1><p>Kelola katalog dan pantau pesanan dari satu tempat.</p></div>
+      <div class="admin-top-actions"><a href="../index.html">Lihat toko</a><button type="button" data-admin-logout>Keluar</button></div>
+    </header>
+    <p class="admin-status" data-admin-status role="status"></p>
+    <section class="admin-grid">
+      <article class="admin-card admin-products-card"><div class="admin-card-heading"><div><p class="eyebrow">KATALOG</p><h2>Produk</h2></div><button class="admin-primary" type="button" data-product-add>Tambah produk</button></div><div class="admin-table-wrap"><table><thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Status</th><th></th></tr></thead><tbody data-products-body></tbody></table></div></article>
+      <article class="admin-card"><div class="admin-card-heading"><div><p class="eyebrow">PENJUALAN</p><h2>Pesanan terbaru</h2></div></div><div class="admin-orders" data-orders-list></div></article>
+    </section>
+  </main>
+  <dialog class="admin-dialog" data-product-dialog><form method="dialog" data-product-form><button class="admin-dialog-close" value="cancel" aria-label="Tutup">×</button><p class="eyebrow">KATALOG</p><h2 data-product-dialog-title>Tambah produk</h2><input type="hidden" name="id"><label>Nama<input name="name" required></label><label>Kategori<input name="category" required></label><label>Harga (IDR)<input name="price" type="number" min="0" required></label><label>Gambar URL atau path<input name="image" placeholder="images/produk.jpg" required></label><label class="admin-check"><input name="active" type="checkbox" checked> Aktif ditampilkan</label><button class="admin-primary" value="default">Simpan produk</button></form></dialog>
+  <script src="../assets/js/auth-session.js"></script><script src="../assets/js/admin.js"></script>
+</body>
+</html>

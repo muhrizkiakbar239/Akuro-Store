@@ -61,7 +61,8 @@
 
   async function updateHeaderLinks() {
     const links = Array.from(document.querySelectorAll("[data-auth-link]"));
-    if (!links.length) return;
+    const adminLinks = Array.from(document.querySelectorAll("[data-admin-link]"));
+    if (!links.length && !adminLinks.length) return;
 
     const restoreGuestLinks = () => {
       links.forEach((link) => {
@@ -80,6 +81,7 @@
 
     if (!getSession()) {
       restoreGuestLinks();
+      adminLinks.forEach((link) => { link.hidden = true; });
       return;
     }
 
@@ -90,6 +92,9 @@
         throw new Error((payload && payload.error) || "Sesi akun tidak dapat diverifikasi.");
       }
       const { user } = payload;
+      adminLinks.forEach((link) => {
+        link.hidden = user.role !== "admin";
+      });
       links.forEach((link) => {
         link.href = "#logout";
         link.dataset.authenticated = "true";
@@ -99,6 +104,7 @@
       });
     } catch (error) {
       console.error("Gagal memverifikasi sesi AKURO:", error);
+      adminLinks.forEach((link) => { link.hidden = true; });
       if (!getSession()) restoreGuestLinks();
     }
   }
