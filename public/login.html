@@ -9,9 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=41">
+  <link rel="stylesheet" href="../assets/css/style.css?v=42">
 </head>
 <body class="account-page">
+  <!-- Header intentionally omitted on the focused auth page. -->
+  <!--
   <header class="site-header account-page-header">
     <a class="brand" href="../index.html#beranda" aria-label="Akuro, beranda"><span class="header-wordmark">Akuro</span></a>
     <nav class="main-nav" aria-label="Navigasi utama">
@@ -27,7 +29,7 @@
         <span class="cart-shortcut-count" data-cart-count>0</span>
       </a>
     </div>
-  </header>
+  </header>-->
 
   <main class="account-main">
     <div class="account-layout">
@@ -49,7 +51,14 @@
           <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
 
           <label for="login-password">Kata sandi</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" minlength="8" required>
+          <div class="password-field">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Tampilkan kata sandi" aria-pressed="false">Tampilkan</button>
+          </div>
+          <div class="account-form-options">
+            <label class="remember-option"><input type="checkbox" name="remember"><span>Ingat saya</span></label>
+            <button class="forgot-password" type="button" data-forgot-password>Lupa kata sandi?</button>
+          </div>
 
           <button class="account-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
           <p class="account-form-note">Akun dikelola melalui Supabase. Kata sandi tidak disimpan oleh situs ini.</p>
@@ -64,7 +73,22 @@
   <footer class="account-footer">
     <a class="site-footer-brand" href="../index.html#beranda">Akuro</a>
     <small>© 2026 AKURO. All rights reserved.</small>
-  </footer>
+  </footer>-->
+
+  <div class="forgot-modal" data-forgot-modal hidden>
+    <div class="forgot-dialog" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <button class="forgot-close" type="button" data-forgot-close aria-label="Tutup">×</button>
+      <p class="account-form-kicker">PEMULIHAN AKUN</p>
+      <h2 id="forgot-title">Lupa kata sandi?</h2>
+      <p>Masukkan email akunmu. Kami akan mengirim tautan untuk membuat kata sandi baru.</p>
+      <form class="forgot-form" data-reset-form>
+        <label for="reset-email">Email</label>
+        <input id="reset-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        <button class="account-submit" type="submit">Kirim tautan <span aria-hidden="true">→</span></button>
+        <p class="account-form-status" data-reset-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 
   <script src="catalog.js"></script>
   <script src="../assets/js/cart-store.js"></script>

@@ -1991,6 +1991,64 @@ html { scroll-padding-top: 120px; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Focused login page */
+.account-page:has(.account-form[data-account-form="login"]) {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 8% 10%, #efe7f8 0, transparent 30%), linear-gradient(135deg, #fbfaf7 0%, #f4eff8 100%);
+}
+.account-page:has(.account-form[data-account-form="login"]) .account-main {
+  width: min(1080px, calc(100% - 40px));
+  min-height: 0;
+  padding: 40px 0;
+}
+.account-page:has(.account-form[data-account-form="login"]) .account-layout {
+  min-height: 620px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 28px;
+  box-shadow: 0 35px 90px rgba(42,31,55,.16);
+}
+.account-page:has(.account-form[data-account-form="login"]) .account-story {
+  min-height: 620px;
+  padding: clamp(36px, 5vw, 74px);
+  background: radial-gradient(circle at 90% 12%, rgba(220,194,249,.28), transparent 30%), linear-gradient(145deg, #261f32, #493267);
+}
+.account-page:has(.account-form[data-account-form="login"]) .account-form-panel {
+  padding: clamp(36px, 5vw, 78px);
+  background: rgba(255,255,255,.9);
+}
+.account-page:has(.account-form[data-account-form="login"]) .account-form-panel h2 { font-size: clamp(34px, 4vw, 48px); }
+.account-page:has(.account-form[data-account-form="login"]) .account-form-intro { margin-bottom: 32px; font-size: 12px; }
+.password-field { position: relative; margin-bottom: 17px; }
+.password-field input { margin-bottom: 0; padding-right: 86px; }
+.password-toggle { padding: 4px; position: absolute; top: 50%; right: 12px; border: 0; color: #705492; background: transparent; font-size: 9px; font-weight: 700; cursor: pointer; transform: translateY(-50%); }
+.password-toggle:hover { color: #4e3375; }
+.account-form-options { margin: -4px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.remember-option { margin: 0 !important; display: inline-flex; align-items: center; gap: 7px; color: #77727b !important; font-size: 10px !important; font-weight: 400 !important; cursor: pointer; }
+.remember-option input { width: 14px; height: 14px; margin: 0; accent-color: #694493; }
+.forgot-password { padding: 0; border: 0; color: #6243a5; background: transparent; font-size: 10px; cursor: pointer; }
+.forgot-password:hover { text-decoration: underline; text-underline-offset: 3px; }
+.account-submit { border-radius: 10px; box-shadow: 0 12px 22px rgba(41,35,48,.14); }
+.forgot-modal[hidden] { display: none; }
+.forgot-modal { padding: 20px; position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(30,22,38,.45); backdrop-filter: blur(8px); }
+.forgot-dialog { width: min(430px, 100%); padding: 36px; position: relative; border: 1px solid #eee8f1; border-radius: 22px; background: #fff; box-shadow: 0 24px 70px rgba(31,22,40,.2); }
+.forgot-close { width: 30px; height: 30px; position: absolute; top: 14px; right: 14px; border: 0; border-radius: 50%; color: #706879; background: #f5f1f8; font-size: 20px; line-height: 1; cursor: pointer; }
+.forgot-dialog h2 { margin: 0; color: #262039; font-family: var(--display); font-size: 30px; letter-spacing: -.06em; }
+.forgot-dialog > p:not(.account-form-kicker) { margin: 10px 0 24px; color: #77727b; font-size: 11px; line-height: 1.7; }
+.forgot-form { display: flex; flex-direction: column; }
+.forgot-form label { margin-bottom: 7px; color: #514d57; font-size: 10px; font-weight: 600; }
+.forgot-form input { width: 100%; height: 44px; margin-bottom: 17px; padding: 0 12px; border: 1px solid #e1dce5; border-radius: 8px; outline: 0; font-size: 11px; }
+.forgot-form input:focus { border-color: #8d6abc; box-shadow: 0 0 0 3px rgba(98,67,165,.09); }
+.modal-open { overflow: hidden; }
+@media (max-width: 640px) {
+  .account-page:has(.account-form[data-account-form="login"]) .account-main { width: calc(100% - 28px); padding: 14px 0; }
+  .account-page:has(.account-form[data-account-form="login"]) .account-layout { min-height: 0; border-radius: 22px; }
+  .account-page:has(.account-form[data-account-form="login"]) .account-story { min-height: 235px; padding: 28px; }
+  .account-page:has(.account-form[data-account-form="login"]) .account-form-panel { padding: 34px 26px 38px; }
+  .forgot-dialog { padding: 30px 24px; }
+}
 .account-footer {
   min-height: 74px;
   padding: 16px max(5%, calc((100vw - 1300px)/2));

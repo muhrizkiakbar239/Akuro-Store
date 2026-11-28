@@ -61,3 +61,62 @@ document.querySelectorAll("[data-account-form]").forEach((form) => {
     }
   });
 });
+
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  const input = document.getElementById(button.dataset.passwordToggle);
+  if (!input) return;
+  button.addEventListener("click", () => {
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    button.textContent = visible ? "Sembunyikan" : "Tampilkan";
+    button.setAttribute("aria-label", visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+    button.setAttribute("aria-pressed", String(visible));
+  });
+});
+
+const forgotModal = document.querySelector("[data-forgot-modal]");
+const forgotTrigger = document.querySelector("[data-forgot-password]");
+const forgotClose = document.querySelector("[data-forgot-close]");
+const resetForm = document.querySelector("[data-reset-form]");
+
+function closeForgotModal() {
+  if (!forgotModal) return;
+  forgotModal.hidden = true;
+  document.body.classList.remove("modal-open");
+}
+
+forgotTrigger?.addEventListener("click", () => {
+  forgotModal.hidden = false;
+  document.body.classList.add("modal-open");
+  document.querySelector("#reset-email")?.focus();
+});
+forgotClose?.addEventListener("click", closeForgotModal);
+forgotModal?.addEventListener("click", (event) => {
+  if (event.target === forgotModal) closeForgotModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeForgotModal();
+});
+
+resetForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = resetForm.querySelector("[data-reset-status]");
+  const submit = resetForm.querySelector("button[type=submit]");
+  status.textContent = "";
+  submit.disabled = true;
+  try {
+    const response = await fetch("/api/auth/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: new FormData(resetForm).get("email") })
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(result?.error || "Tautan reset password belum bisa dikirim.");
+    status.textContent = result.message;
+    resetForm.reset();
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+  }
+});
