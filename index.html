@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=41">
+  <link rel="stylesheet" href="assets/css/style.css?v=42">
 </head>
 <body id="top">
   <header class="site-header">
@@ -54,8 +54,16 @@
       </div>
       <div class="best-figure-viewer-wrap">
         <div class="best-figure-choices" role="group" aria-label="Pilih figure 3D">
-          <button class="best-figure-choice is-active" type="button" data-figure="low-poly-doll" aria-pressed="true">Low poly Doll</button>
-          <button class="best-figure-choice" type="button" data-figure="frieren" aria-pressed="false">Frieren</button>
+          <button class="best-figure-choice is-active" type="button" data-figure="low-poly-doll" aria-pressed="true">
+            <img src="images/best-figure-poster.png" alt="" loading="lazy">
+            <span><strong>Low poly Doll</strong><small>Figure 3D</small></span>
+            <span class="best-figure-choice-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="best-figure-choice" type="button" data-figure="frieren" aria-pressed="false">
+            <img src="https://media.sketchfab.com/models/84263ccad50e4ade8e56f2aeed7b7966/thumbnails/be0c3ef24e494444a1ea5915d401ee3d/c290808d5277482d8d130818ff8f6fe8.jpeg" alt="" loading="lazy">
+            <span><strong>Frieren</strong><small>Figure 3D</small></span>
+            <span class="best-figure-choice-check" aria-hidden="true">✓</span>
+          </button>
         </div>
         <div class="best-figure-viewer is-fallback">
           <img class="best-figure-poster" src="images/best-figure-poster.png" alt="Pratinjau figure anime bergaya low poly" loading="lazy">
@@ -221,6 +229,6 @@
   <script src="assets/js/auth-session.js"></script>
   <script src="assets/js/product-filter.js"></script>
   <script src="assets/js/header.js?v=2"></script>
-  <script src="assets/js/best-figure.js?v=2"></script>
+  <script src="assets/js/best-figure.js?v=3"></script>
 </body>
 </html>
