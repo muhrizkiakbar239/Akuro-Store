@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin — AKURO</title>
-  <link rel="stylesheet" href="../assets/css/style.css?v=42">
+  <link rel="stylesheet" href="../assets/css/style.css?v=43">
 </head>
 <body class="admin-page">
   <main class="admin-shell">
@@ -18,7 +18,7 @@
       <article class="admin-card"><div class="admin-card-heading"><div><p class="eyebrow">PENJUALAN</p><h2>Pesanan terbaru</h2></div></div><div class="admin-orders" data-orders-list></div></article>
     </section>
   </main>
-  <dialog class="admin-dialog" data-product-dialog><form method="dialog" data-product-form><button class="admin-dialog-close" value="cancel" aria-label="Tutup">×</button><p class="eyebrow">KATALOG</p><h2 data-product-dialog-title>Tambah produk</h2><input type="hidden" name="id"><label>Nama<input name="name" required></label><label>Kategori<input name="category" required></label><label>Harga (IDR)<input name="price" type="number" min="0" required></label><label>Gambar URL atau path<input name="image" placeholder="images/produk.jpg" required></label><label class="admin-check"><input name="active" type="checkbox" checked> Aktif ditampilkan</label><button class="admin-primary" value="default">Simpan produk</button></form></dialog>
-  <script src="../assets/js/auth-session.js"></script><script src="../assets/js/admin.js"></script>
+  <dialog class="admin-dialog" data-product-dialog><form method="dialog" data-product-form><button class="admin-dialog-close" value="cancel" aria-label="Tutup">×</button><p class="eyebrow">KATALOG</p><h2 data-product-dialog-title>Tambah produk</h2><input type="hidden" name="id"><label>Nama<input name="name" required></label><label>Kategori<select name="category" required><option value="">Pilih kategori</option><option value="Figure & Model Kit">Figure & Model Kit</option><option value="Goods & Merchandise">Goods & Merchandise</option></select></label><label>Harga (IDR)<input name="price" type="number" min="0" required></label><label>Gambar URL atau path<input name="image" placeholder="images/produk.jpg" required></label><label class="admin-check"><input name="active" type="checkbox" checked> Aktif ditampilkan</label><button class="admin-primary" value="default">Simpan produk</button></form></dialog>
+  <script src="../assets/js/auth-session.js?v=2"></script><script src="../assets/js/admin.js?v=2"></script>
 </body>
 </html>
