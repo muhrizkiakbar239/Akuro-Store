@@ -1,0 +1,1 @@
+window.AKURO_PRODUCTS = [];

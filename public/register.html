@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="Buat akun AKURO dan temukan koleksi fandom favoritmu.">
+  <title>Daftar — AKURO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=41">
+</head>
+<body class="account-page">
+  <header class="site-header account-page-header">
+    <a class="brand" href="../index.html#beranda" aria-label="Akuro, beranda"><span class="header-wordmark">Akuro</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="../index.html#beranda">Beranda</a>
+      <a href="../index.html#koleksi">Koleksi</a>
+      <a href="../index.html#tentang">Tentang</a>
+    </nav>
+    <div class="header-actions">
+      <a class="account-shortcut is-current" data-auth-link data-authenticated="false" href="register.html" aria-current="page" aria-label="Daftar akun"><span data-auth-label>Daftar</span></a>
+      <a class="cart-shortcut" href="cart.html" aria-label="Keranjang, 0 produk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg>
+        <span class="cart-shortcut-label">Keranjang</span>
+        <span class="cart-shortcut-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="account-main account-register-main">
+    <div class="account-layout account-register-layout">
+      <section class="account-story" aria-labelledby="account-story-title">
+        <span class="account-story-mark" aria-hidden="true">AKURO <i>✦</i></span>
+        <p class="account-kicker">MULAI PERJALANANMU</p>
+        <h1>Koleksi kecil,<br><em>cerita besar.</em></h1>
+        <p>Buat ruang untuk semua karakter, kisah, dan dunia yang kamu suka.</p>
+        <span class="account-story-index">FIND YOUR NEXT FAVORITE&nbsp; / &nbsp;02</span>
+      </section>
+
+      <section class="account-form-panel" aria-labelledby="register-title">
+        <p class="account-form-kicker">GABUNG DENGAN AKURO</p>
+        <h2 id="register-title">Buat akun.</h2>
+        <p class="account-form-intro">Isi detail di bawah untuk memulai.</p>
+
+        <form class="account-form" data-account-form="register">
+          <label for="register-name">Nama</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" required>
+
+          <label for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+
+          <label for="register-password">Kata sandi</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required>
+
+          <label for="register-confirm-password">Ulangi kata sandi</label>
+          <input id="register-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Ketik ulang kata sandi" minlength="8" required>
+
+          <button class="account-submit" type="submit">Buat akun <span aria-hidden="true">→</span></button>
+          <p class="account-form-note">Akun dikelola melalui Supabase. Kata sandi tidak disimpan oleh situs ini.</p>
+          <p class="account-form-status" data-account-status role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="account-switch">Sudah punya akun? <a href="login.html">Masuk</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="account-footer">
+    <a class="site-footer-brand" href="../index.html#beranda">Akuro</a>
+    <small>© 2026 AKURO. All rights reserved.</small>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="../assets/js/cart-store.js"></script>
+  <script src="../assets/js/auth-session.js"></script>
+  <script src="../assets/js/account.js"></script>
+  <script src="../assets/js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="Lihat dan atur koleksi pilihanmu di keranjang AKURO.">
+  <title>Keranjang — AKURO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=41">
+</head>
+<body class="cart-page">
+  <header class="site-header cart-page-header">
+    <a class="brand" href="../index.html" aria-label="Akuro, beranda"><span class="header-wordmark">Akuro</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="../index.html#koleksi">Koleksi</a>
+      <a href="../index.html#tentang">Tentang</a>
+    </nav>
+    <div class="header-actions">
+      <a class="account-shortcut" data-auth-link data-authenticated="false" href="login.html" aria-label="Masuk ke akun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+        <span class="account-shortcut-label" data-auth-label>Masuk</span>
+      </a>
+      <a class="cart-shortcut is-current" href="cart.html" aria-current="page" aria-label="Keranjang, 0 produk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg>
+        <span class="cart-shortcut-label">Keranjang</span>
+        <span class="cart-shortcut-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="cart-main">
+    <div class="cart-page-heading">
+      <p class="eyebrow">KOLEKSI PILIHANMU</p>
+      <h1>Keranjang <em>belanja.</em></h1>
+      <p class="cart-page-intro">Simpan dulu yang kamu suka, lalu lanjutkan menjelajahi koleksi AKURO.</p>
+    </div>
+
+    <div class="cart-page-layout">
+      <section class="cart-page-items" aria-label="Produk di keranjang">
+        <div class="cart-page-items-heading">
+          <h2>Item pilihan</h2>
+          <span id="cart-page-item-count">0 item</span>
+        </div>
+        <div id="cart-page-list" class="cart-page-list"></div>
+        <div id="cart-page-empty" class="cart-page-empty" hidden>
+          <span aria-hidden="true">✦</span>
+          <h2>Keranjangmu masih kosong.</h2>
+          <p>Temukan merchandise favorit dan simpan di sini.</p>
+          <a class="button button-dark" href="../index.html#koleksi">Jelajahi koleksi <span aria-hidden="true">→</span></a>
+        </div>
+        <p id="cart-page-error" class="cart-page-error" role="alert" hidden></p>
+      </section>
+
+      <aside class="cart-summary">
+        <p class="footer-label">RINGKASAN PESANAN</p>
+        <div class="cart-summary-row"><span>Subtotal</span><strong id="cart-page-subtotal">Rp0</strong></div>
+        <p class="cart-summary-note">Harga akhir dihitung server saat pesanan dibuat. Biaya pengiriman dikonfirmasi setelahnya.</p>
+        <button class="cart-checkout-button" id="cart-checkout" type="button" disabled>Buat pesanan <span aria-hidden="true">↗</span></button>
+        <p class="cart-checkout-status" id="cart-checkout-status" role="status" aria-live="polite"></p>
+        <a class="cart-continue-link" href="../index.html#koleksi">← Lanjut belanja</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="cart-page-footer">
+    <a href="../index.html" class="site-footer-brand">Akuro</a>
+    <small>© 2026 AKURO. All rights reserved.</small>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="../assets/js/cart-store.js"></script>
+  <script src="../assets/js/auth-session.js"></script>
+  <script src="../assets/js/cart-page.js"></script>
+  <script src="../assets/js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="AKURO — merchandise anime, gaming, dan pop culture untuk para fans.">
+  <title>AKURO — Anime & Pop Culture Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=41">
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Akuro, beranda"><span class="header-wordmark">Akuro</span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <a href="#beranda" aria-current="page">Beranda</a>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <div class="header-actions">
+      <a class="account-shortcut" data-auth-link data-authenticated="false" href="public/login.html" aria-label="Masuk ke akun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+        <span class="account-shortcut-label" data-auth-label>Masuk</span>
+      </a>
+      <a class="cart-shortcut" href="public/cart.html" aria-label="Keranjang, 0 produk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="21" r="1"></circle><circle cx="18" cy="21" r="1"></circle></svg>
+        <span class="cart-shortcut-label">Keranjang</span>
+        <span class="cart-shortcut-count" data-cart-count>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MERCHANDISE ANIME & POP CULTURE</p>
+        <h1 id="hero-title">Dunia favoritmu,<br><em>dekat selalu.</em></h1>
+        <p class="hero-description">Merchandise anime, game, dan pop culture pilihan untuk mengisi rak, meja kerja, dan koleksi harianmu.</p>
+        <a class="button button-dark hero-cta" href="mailto:halo@akuro.id?subject=Pertanyaan%20koleksi%20AKURO">Tanya soal koleksi <span aria-hidden="true"> →</span></a>
+      </div>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="images/homepage.jpg" alt="" fetchpriority="high">
+        <div class="hero-image-caption"><span>AKURO · ANIME & POP CULTURE</span><span>Ruang untuk semua hal yang kamu suka.</span></div>
+      </div>
+    </section>
+
+    <section class="best-figure-showcase" id="best-figure" aria-labelledby="best-figure-title">
+      <div class="best-figure-copy">
+        <p class="best-figure-kicker"><span>#01</span> BEST FIGURE</p>
+        <h2 id="best-figure-title">Figure <em>pilihan.</em></h2>
+        <p class="best-figure-description">Lihat detail figur dari setiap sisi. Seret model untuk memutarnya, lalu perbesar untuk melihat lebih dekat.</p>
+      </div>
+      <div class="best-figure-viewer-wrap">
+        <div class="best-figure-viewer is-fallback">
+          <img class="best-figure-poster" src="images/best-figure-poster.png" alt="Pratinjau figure anime bergaya low poly" loading="lazy">
+          <button class="best-figure-interaction-toggle" type="button" aria-pressed="false">Aktifkan interaksi 3D</button>
+          <iframe
+            title="Model 3D Low poly Doll (Disco Ballad)"
+            src="https://sketchfab.com/models/3c560f70c7e842e6ae126d8bc3586c9e/embed?autostart=1&autospin=0.15&ui_hint=2&ui_infos=0&ui_controls=1&ui_theme=light&transparent=1&ui_watermark=1&ui_annotations=0&ui_help=0&ui_settings=0&ui_stop=0&ui_vr=0&ui_fullscreen=1"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="best-figure-credit">
+          <span>Low poly Doll (Disco Ballad) · horsewave</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-collection" id="koleksi" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <div>
+          <p class="eyebrow">PILIHAN AKURO</p>
+          <h2 id="collection-title">Kategori merchandise.</h2>
+        </div>
+        <p>Dari kaos untuk dipakai sampai figur yang bikin rak makin hidup.</p>
+      </div>
+      <div class="collection-category-list" aria-label="Kategori merchandise AKURO">
+        <div class="collection-row" role="group" aria-labelledby="figure-categories-title">
+          <h3 class="collection-row-label" id="figure-categories-title"><span>01 / KATEGORI</span><span class="collection-row-name">Figure &amp; Model Kit</span></h3>
+          <ul class="collection-items">
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Scale%20figure" aria-label="Tanya tentang scale figure"><img class="collection-item-image" src="images/categories/scale-figure-user.png" alt="" loading="lazy" decoding="async"><span>Scale Figure</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Prize%20figure" aria-label="Tanya tentang prize figure"><img class="collection-item-image" src="images/categories/prize-figure-user.png" alt="" loading="lazy" decoding="async"><span>Prize Figure</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Nendoroid" aria-label="Tanya tentang Nendoroid"><img class="collection-item-image" src="images/categories/nendoroid-user.png" alt="" loading="lazy" decoding="async"><span>Nendoroid</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Action%20figure" aria-label="Tanya tentang action figure"><img class="collection-item-image" src="images/categories/action-figure-user.png" alt="" loading="lazy" decoding="async"><span>Action Figure</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Model%20kit" aria-label="Tanya tentang model kit"><img class="collection-item-image" src="images/categories/model-kit-user.png" alt="" loading="lazy" decoding="async"><span>Model Kit</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Chibi%20figure" aria-label="Tanya tentang chibi figure"><img class="collection-item-image" src="images/categories/chibi-figure-user.png" alt="" loading="lazy" decoding="async"><span>Chibi Figure</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Figma" aria-label="Tanya tentang figma"><img class="collection-item-image" src="images/categories/figma-user.png" alt="" loading="lazy" decoding="async"><span>Figma</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Statue" aria-label="Tanya tentang statue"><img class="collection-item-image" src="images/categories/statue-user.png" alt="" loading="lazy" decoding="async"><span>Statue</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Blind%20box" aria-label="Tanya tentang blind box"><img class="collection-item-image" src="images/categories/blind-box.jpg" alt="" loading="lazy" decoding="async"><span>Blind Box</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Mini%20figure" aria-label="Tanya tentang mini figure"><img class="collection-item-image" src="images/categories/mini-figure.jpg" alt="" loading="lazy" decoding="async"><span>Mini Figure</span></a></li>
+          </ul>
+        </div>
+        <div class="collection-row" role="group" aria-labelledby="goods-categories-title">
+          <h3 class="collection-row-label" id="goods-categories-title"><span>02 / KATEGORI</span><span class="collection-row-name">Goods &amp; Merchandise</span></h3>
+          <ul class="collection-items">
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Plushie" aria-label="Tanya tentang plushie"><img class="collection-item-image" src="images/categories/plushie.jpg" alt="" loading="lazy" decoding="async"><span>Plushie</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Acrylic%20stand" aria-label="Tanya tentang acrylic stand"><img class="collection-item-image" src="images/categories/acrylic-stand.jpg" alt="" loading="lazy" decoding="async"><span>Acrylic Stand</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Keychain" aria-label="Tanya tentang keychain"><img class="collection-item-image" src="images/categories/keychain.jpg" alt="" loading="lazy" decoding="async"><span>Keychain</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Badge" aria-label="Tanya tentang badge"><img class="collection-item-image" src="images/categories/badge.jpg" alt="" loading="lazy" decoding="async"><span>Badge</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Wall%20scroll" aria-label="Tanya tentang wall scroll"><img class="collection-item-image" src="images/categories/wall-scroll.jpg" alt="" loading="lazy" decoding="async"><span>Wall Scroll</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Artbook" aria-label="Tanya tentang artbook"><img class="collection-item-image" src="images/categories/artbook.jpg" alt="" loading="lazy" decoding="async"><span>Artbook</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Sticker%20dan%20card" aria-label="Tanya tentang sticker dan card"><img class="collection-item-image" src="images/categories/stickers.jpg" alt="" loading="lazy" decoding="async"><span>Sticker &amp; Card</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Apparel" aria-label="Tanya tentang apparel"><img class="collection-item-image" src="images/categories/apparel.jpg" alt="" loading="lazy" decoding="async"><span>Apparel</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Tas%20dan%20pouch" aria-label="Tanya tentang tas dan pouch"><img class="collection-item-image" src="images/categories/bag-pouch.jpg" alt="" loading="lazy" decoding="async"><span>Tas &amp; Pouch</span></a></li>
+            <li><a class="collection-item" href="mailto:halo@akuro.id?subject=Deskmat" aria-label="Tanya tentang deskmat"><img class="collection-item-image" src="images/categories/deskmat.jpg" alt="" loading="lazy" decoding="async"><span>Deskmat</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-products" id="produk" aria-labelledby="products-title">
+      <div class="collection-heading">
+        <div>
+          <p class="eyebrow">KOLEKSI AKURO</p>
+          <h2 id="products-title">Produk merchandise.</h2>
+        </div>
+        <p>Temukan koleksi yang sesuai dengan fandom-mu.</p>
+      </div>
+      <div class="product-filter-toolbar" aria-label="Filter dan pencarian produk">
+        <label class="product-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input id="product-filter-search" type="search" placeholder="Cari produk..." autocomplete="off">
+        </label>
+        <label class="product-sort">
+          <span>Urutkan</span>
+          <select id="product-sort" aria-label="Urutkan produk">
+            <option value="featured">Unggulan</option>
+            <option value="az">Nama A-Z</option>
+            <option value="za">Nama Z-A</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-category-filter" id="product-category-filter" aria-label="Filter kategori produk">
+        <button class="product-filter-chip is-active" type="button" data-category="Semua" aria-pressed="true">Semua</button>
+        <button class="product-filter-chip" type="button" data-category="Figure &amp; Model Kit" aria-pressed="false">Figure &amp; Model Kit</button>
+        <button class="product-filter-chip" type="button" data-category="Goods &amp; Merchandise" aria-pressed="false">Goods &amp; Merchandise</button>
+      </div>
+      <div class="product-results-meta">
+        <span id="product-results-count">0 produk</span>
+        <button id="product-reset-filter" type="button" hidden>Reset filter</button>
+      </div>
+      <p class="product-cart-feedback" id="product-cart-feedback" role="status" aria-live="polite"></p>
+      <div class="product-filter-grid" id="product-filter-grid" hidden></div>
+      <div class="products-coming-soon" id="products-empty-state">
+        <span class="products-coming-soon-label" id="products-empty-label">SEGERA HADIR</span>
+        <h3 id="products-empty-title">Produk akan tampil di sini.</h3>
+        <p id="products-empty-description">Koleksi merchandise AKURO sedang disiapkan.</p>
+      </div>
+    </section>
+
+    <section class="home-about" id="tentang" aria-labelledby="about-title">
+      <p class="eyebrow">TENTANG AKURO</p>
+      <h2 id="about-title">Tentang AKURO</h2>
+      <p class="about-tagline">More than merchandise. It's a part of your fandom.</p>
+      <div class="about-intro">
+        <p><strong>AKURO</strong> adalah toko merchandise yang hadir untuk para penggemar anime, manga, game, dan pop culture. Kami percaya bahwa setiap koleksi memiliki cerita, kenangan, dan makna tersendiri bagi pemiliknya.</p>
+        <p>Melalui AKURO, kami ingin menghadirkan berbagai produk yang dapat menjadi bagian dari kecintaan penggemar terhadap karakter, cerita, dan dunia yang mereka sukai.</p>
+      </div>
+      <div class="about-details">
+        <article class="about-card">
+          <h3>Apa yang bisa ditemukan di AKURO?</h3>
+          <p>Kami menghadirkan berbagai pilihan merchandise, mulai dari figure, model kit, plush, acrylic stand, keychain, apparel, hingga berbagai koleksi menarik lainnya. Kami berusaha menghadirkan pengalaman menjelajahi koleksi yang mudah, nyaman, dan menyenangkan.</p>
+        </article>
+        <article class="about-card">
+          <h3>Visi Kami</h3>
+          <p>Menjadi tempat pilihan bagi penggemar anime, manga, dan gaming untuk menemukan koleksi favorit mereka dalam satu platform yang modern, terpercaya, dan mudah diakses.</p>
+        </article>
+        <article class="about-card about-card-mission">
+          <h3>Misi Kami</h3>
+          <ul class="about-mission-list">
+            <li><strong>Menghadirkan beragam koleksi.</strong> Menyediakan berbagai merchandise dari beragam fandom.</li>
+            <li><strong>Memberikan pengalaman berbelanja yang nyaman.</strong> Membuat pencarian dan pembelian produk menjadi lebih mudah.</li>
+            <li><strong>Menghubungkan penggemar dengan koleksi.</strong> Membantu penggemar menemukan produk yang sesuai dengan minat mereka.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <a class="site-footer-brand" href="#top" aria-label="Kembali ke atas">Akuro</a>
+        <p>Merchandise untuk dunia<br>yang kamu cintai.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <p class="footer-label">JELAJAHI</p>
+        <a href="#top">Beranda</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#produk">Produk</a>
+        <a href="#tentang">Tentang AKURO</a>
+      </nav>
+
+      <div class="footer-contact">
+        <p class="footer-label">KOLEKSI IMPIANMU</p>
+        <a class="footer-email" href="mailto:halo@akuro.id?subject=Rekomendasi%20koleksi%20AKURO">Ceritakan ke AKURO <span aria-hidden="true">↗</span></a>
+        <p>Belum menemukan yang dicari?<br>Sampaikan wishlist-mu kepada kami.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>© 2026 AKURO. All rights reserved.</small>
+      <span class="footer-signoff">Made for fans <span aria-hidden="true">✦</span></span>
+      <a class="footer-back-to-top" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="public/catalog.js"></script>
+  <script src="assets/js/cart-store.js"></script>
+  <script src="assets/js/auth-session.js"></script>
+  <script src="assets/js/product-filter.js"></script>
+  <script src="assets/js/header.js?v=2"></script>
+  <script src="assets/js/best-figure.js?v=1"></script>
+</body>
+</html>
