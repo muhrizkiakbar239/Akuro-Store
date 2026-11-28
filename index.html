@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=45">
+  <link rel="stylesheet" href="assets/css/style.css?v=46">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 <body id="top">
@@ -61,14 +61,16 @@
           </button>
           <div class="best-figure-focus">
             <p class="best-figure-stage-kicker"><span id="best-figure-number">01</span><span>/</span><span>03</span></p>
-            <div class="best-figure-viewer is-loading">
-              <div class="best-figure-loading" role="status" aria-live="polite"><span></span><span>Menyiapkan figure 3D…</span></div>
+            <div class="best-figure-viewer">
+              <div class="best-figure-error" role="status" aria-live="polite">Pratinjau figure tampil; model 3D tidak berhasil dimuat.</div>
               <model-viewer
                 id="best-figure-model"
                 class="best-figure-model"
-                src="/images/models/genshin_impact_-_furina.glb"
+            src="/images/models/optimized/furina.glb"
+            poster="/images/models/previews/furina.jpg"
                 alt="Figure 3D Furina dari Genshin Impact"
                 loading="eager"
+            reveal="auto"
                 camera-controls
                 auto-rotate
                 auto-rotate-delay="2600"
@@ -79,6 +81,7 @@
                 shadow-softness="0.9"
                 exposure="1.05"
                 tone-mapping="commerce">
+            <img class="best-figure-poster" slot="poster" src="/images/models/previews/furina.jpg" alt="" fetchpriority="high">
               </model-viewer>
             </div>
             <div class="best-figure-caption">
@@ -246,6 +249,6 @@
   <script src="assets/js/auth-session.js"></script>
   <script src="assets/js/product-filter.js"></script>
   <script src="assets/js/header.js?v=2"></script>
-  <script src="assets/js/best-figure.js?v=5"></script>
+  <script src="assets/js/best-figure.js?v=6"></script>
 </body>
 </html>

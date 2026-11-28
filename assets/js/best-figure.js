@@ -1,7 +1,7 @@
 (() => {
   const viewer = document.querySelector('#best-figure-model');
   const stage = document.querySelector('.best-figure-viewer');
-  const loadingMessage = document.querySelector('.best-figure-loading span:last-child');
+  const poster = viewer?.querySelector('.best-figure-poster');
   const authorLink = document.querySelector('#best-figure-author');
   const sourceLink = document.querySelector('#best-figure-source');
   const numberLabel = document.querySelector('#best-figure-number');
@@ -9,7 +9,7 @@
   const descriptionLabel = document.querySelector('#best-figure-selected-description');
   const previewButtons = [...document.querySelectorAll('.best-figure-neighbor')];
 
-  if (!viewer || !stage || !loadingMessage || !authorLink || !sourceLink || !numberLabel || !titleLabel || !descriptionLabel || previewButtons.length !== 2) return;
+  if (!viewer || !stage || !poster || !authorLink || !sourceLink || !numberLabel || !titleLabel || !descriptionLabel || previewButtons.length !== 2) return;
 
   const figures = [
     {
@@ -18,7 +18,7 @@
       name: 'Furina',
       title: 'Genshin impact - Furina',
       description: 'Genshin Impact',
-      src: '/images/models/genshin_impact_-_furina.glb',
+      src: '/images/models/optimized/furina.glb',
       preview: '/images/models/previews/furina.jpg',
       author: 'X9_YT',
       authorUrl: 'https://sketchfab.com/X9_YT',
@@ -30,7 +30,7 @@
       name: 'Anya Forger',
       title: 'Anya Forger Spy x Family',
       description: 'Spy × Family',
-      src: '/images/models/anya_forger_spy_x_family.glb',
+      src: '/images/models/optimized/anya.glb',
       preview: '/images/models/previews/anya.jpg',
       author: 'hiko9',
       authorUrl: 'https://sketchfab.com/hiko9',
@@ -42,7 +42,7 @@
       name: 'Alisa Mikhailovna Kujou',
       title: 'Alisa Mikhailovna Kujou',
       description: 'Alya Sometimes Hides Her Feelings in Russian',
-      src: '/images/models/alisa_mikhailovna_kujou.glb',
+      src: '/images/models/optimized/alisa.glb',
       preview: '/images/models/previews/alisa.jpg',
       author: 'NotGamerMx',
       authorUrl: 'https://sketchfab.com/notgamermx',
@@ -69,13 +69,11 @@
   };
 
   viewer.addEventListener('load', () => {
-    stage.classList.remove('is-loading', 'is-error');
+    stage.classList.remove('is-error');
   });
 
   viewer.addEventListener('error', () => {
-    stage.classList.remove('is-loading');
     stage.classList.add('is-error');
-    loadingMessage.textContent = 'Model belum bisa dimuat. Coba pilih figure lain.';
   });
 
   previewButtons.forEach((button) => {
@@ -86,8 +84,9 @@
       const figure = figures[nextIndex];
       activeIndex = nextIndex;
       stage.classList.remove('is-error');
-      stage.classList.add('is-loading');
-      loadingMessage.textContent = `Memuat ${figure.name}…`;
+      poster.src = figure.preview;
+      viewer.poster = figure.preview;
+      viewer.showPoster?.();
       viewer.alt = `Figure 3D ${figure.title}`;
       viewer.src = figure.src;
       numberLabel.textContent = figure.number;
