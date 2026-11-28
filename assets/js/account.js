@@ -68,7 +68,7 @@ document.querySelectorAll("[data-password-toggle]").forEach((button) => {
   button.addEventListener("click", () => {
     const visible = input.type === "password";
     input.type = visible ? "text" : "password";
-    button.textContent = visible ? "Sembunyikan" : "Tampilkan";
+    button.classList.toggle("is-visible", visible);
     button.setAttribute("aria-label", visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
     button.setAttribute("aria-pressed", String(visible));
   });

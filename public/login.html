@@ -53,14 +53,14 @@
           <label for="login-password">Kata sandi</label>
           <div class="password-field">
             <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" minlength="8" required>
-            <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Tampilkan kata sandi" aria-pressed="false">Tampilkan</button>
+            <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button>
           </div>
           <div class="account-form-options">
             <label class="remember-option"><input type="checkbox" name="remember"><span>Ingat saya</span></label>
             <button class="forgot-password" type="button" data-forgot-password>Lupa kata sandi?</button>
           </div>
 
-          <button class="account-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+          <button class="account-submit" type="submit">Masuk</button>
           <p class="account-form-note">Akun dikelola melalui Supabase. Kata sandi tidak disimpan oleh situs ini.</p>
           <p class="account-form-status" data-account-status role="status" aria-live="polite"></p>
         </form>
@@ -84,7 +84,7 @@
       <form class="forgot-form" data-reset-form>
         <label for="reset-email">Email</label>
         <input id="reset-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
-        <button class="account-submit" type="submit">Kirim tautan <span aria-hidden="true">→</span></button>
+        <button class="account-submit" type="submit">Kirim tautan</button>
         <p class="account-form-status" data-reset-status role="status" aria-live="polite"></p>
       </form>
     </div>

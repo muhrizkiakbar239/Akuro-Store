@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=41">
+  <link rel="stylesheet" href="../assets/css/style.css?v=42">
 </head>
 <body class="account-page">
   <header class="site-header account-page-header">
@@ -52,12 +52,18 @@
           <input id="register-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
 
           <label for="register-password">Kata sandi</label>
-          <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required>
+          <div class="password-field">
+            <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button>
+          </div>
 
           <label for="register-confirm-password">Ulangi kata sandi</label>
-          <input id="register-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Ketik ulang kata sandi" minlength="8" required>
+          <div class="password-field">
+            <input id="register-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Ketik ulang kata sandi" minlength="8" required>
+            <button class="password-toggle" type="button" data-password-toggle="register-confirm-password" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button>
+          </div>
 
-          <button class="account-submit" type="submit">Buat akun <span aria-hidden="true">→</span></button>
+          <button class="account-submit" type="submit">Buat akun</button>
           <p class="account-form-note">Akun dikelola melalui Supabase. Kata sandi tidak disimpan oleh situs ini.</p>
           <p class="account-form-status" data-account-status role="status" aria-live="polite"></p>
         </form>
