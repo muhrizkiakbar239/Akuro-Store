@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=42">
+  <link rel="stylesheet" href="assets/css/style.css?v=45">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -48,36 +49,52 @@
 
     <section class="best-figure-showcase" id="best-figure" aria-labelledby="best-figure-title">
       <div class="best-figure-copy">
-        <p class="best-figure-kicker"><span>#01</span> BEST FIGURE</p>
+        <p class="best-figure-kicker"><span id="best-figure-number">#01</span> BEST FIGURE</p>
         <h2 id="best-figure-title">Figure <em>pilihan.</em></h2>
         <p class="best-figure-description">Lihat detail figur dari setiap sisi. Seret model untuk memutarnya, lalu perbesar untuk melihat lebih dekat.</p>
       </div>
       <div class="best-figure-viewer-wrap">
-        <div class="best-figure-choices" role="group" aria-label="Pilih figure 3D">
-          <button class="best-figure-choice is-active" type="button" data-figure="low-poly-doll" aria-pressed="true">
-            <img src="images/best-figure-poster.png" alt="" loading="lazy">
-            <span><strong>Low poly Doll</strong><small>Figure 3D</small></span>
-            <span class="best-figure-choice-check" aria-hidden="true">✓</span>
+        <div class="best-figure-carousel" aria-label="Pilih figure 3D">
+          <button class="best-figure-neighbor best-figure-neighbor-left" type="button" data-figure="alisa" aria-label="Pilih Alisa Kujou">
+            <img src="images/models/previews/alisa.jpg" alt="" loading="lazy">
+            <span>Alisa Kujou</span>
           </button>
-          <button class="best-figure-choice" type="button" data-figure="frieren" aria-pressed="false">
-            <img src="https://media.sketchfab.com/models/84263ccad50e4ade8e56f2aeed7b7966/thumbnails/be0c3ef24e494444a1ea5915d401ee3d/c290808d5277482d8d130818ff8f6fe8.jpeg" alt="" loading="lazy">
-            <span><strong>Frieren</strong><small>Figure 3D</small></span>
-            <span class="best-figure-choice-check" aria-hidden="true">✓</span>
+          <div class="best-figure-focus">
+            <p class="best-figure-stage-kicker"><span id="best-figure-number">01</span><span>/</span><span>03</span></p>
+            <div class="best-figure-viewer is-loading">
+              <div class="best-figure-loading" role="status" aria-live="polite"><span></span><span>Menyiapkan figure 3D…</span></div>
+              <model-viewer
+                id="best-figure-model"
+                class="best-figure-model"
+                src="/images/models/genshin_impact_-_furina.glb"
+                alt="Figure 3D Furina dari Genshin Impact"
+                loading="eager"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="2600"
+                rotation-per-second="14deg"
+                interaction-prompt="none"
+                environment-image="neutral"
+                shadow-intensity="1.15"
+                shadow-softness="0.9"
+                exposure="1.05"
+                tone-mapping="commerce">
+              </model-viewer>
+            </div>
+            <div class="best-figure-caption">
+              <h3 id="best-figure-selected-title">Furina</h3>
+              <p id="best-figure-selected-description">Genshin Impact</p>
+            </div>
+          </div>
+          <button class="best-figure-neighbor best-figure-neighbor-right" type="button" data-figure="anya" aria-label="Pilih Anya Forger">
+            <img src="images/models/previews/anya.jpg" alt="" loading="lazy">
+            <span>Anya Forger</span>
           </button>
-        </div>
-        <div class="best-figure-viewer is-fallback">
-          <img class="best-figure-poster" src="images/best-figure-poster.png" alt="Pratinjau figure anime bergaya low poly" loading="lazy">
-          <button class="best-figure-interaction-toggle" type="button" aria-pressed="false">Aktifkan interaksi 3D</button>
-          <iframe
-            title="Model 3D Low poly Doll (Disco Ballad)"
-            src="https://sketchfab.com/models/3c560f70c7e842e6ae126d8bc3586c9e/embed?autostart=1&autospin=0.15&ui_hint=2&ui_infos=0&ui_controls=1&ui_theme=light&transparent=1&ui_watermark=1&ui_annotations=0&ui_help=0&ui_settings=0&ui_stop=0&ui_vr=0&ui_fullscreen=1"
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
         </div>
         <div class="best-figure-credit">
-          <span>Low poly Doll (Disco Ballad) · horsewave</span>
+          <span>Model oleh <a id="best-figure-author" href="https://sketchfab.com/X9_YT" target="_blank" rel="noopener noreferrer">X9_YT</a></span>
+          <a id="best-figure-source" href="https://sketchfab.com/3d-models/genshin-impact-furina-8270f6dcb8c34f77b586d6c7c39afc27" target="_blank" rel="noopener noreferrer">Sumber model</a>
+          <a id="best-figure-license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
         </div>
       </div>
     </section>
@@ -229,6 +246,6 @@
   <script src="assets/js/auth-session.js"></script>
   <script src="assets/js/product-filter.js"></script>
   <script src="assets/js/header.js?v=2"></script>
-  <script src="assets/js/best-figure.js?v=3"></script>
+  <script src="assets/js/best-figure.js?v=5"></script>
 </body>
 </html>

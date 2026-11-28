@@ -1,60 +1,108 @@
 (() => {
-  const viewer = document.querySelector('.best-figure-viewer');
-  const frame = viewer?.querySelector('iframe');
-  const poster = viewer?.querySelector('.best-figure-poster');
-  const toggle = viewer?.querySelector('.best-figure-interaction-toggle');
-  const credit = document.querySelector('.best-figure-credit span');
-  const choices = document.querySelectorAll('.best-figure-choice');
+  const viewer = document.querySelector('#best-figure-model');
+  const stage = document.querySelector('.best-figure-viewer');
+  const loadingMessage = document.querySelector('.best-figure-loading span:last-child');
+  const authorLink = document.querySelector('#best-figure-author');
+  const sourceLink = document.querySelector('#best-figure-source');
+  const numberLabel = document.querySelector('#best-figure-number');
+  const titleLabel = document.querySelector('#best-figure-selected-title');
+  const descriptionLabel = document.querySelector('#best-figure-selected-description');
+  const previewButtons = [...document.querySelectorAll('.best-figure-neighbor')];
 
-  if (!viewer || !frame || !poster || !toggle || !credit || window.location.protocol === 'file:') return;
+  if (!viewer || !stage || !loadingMessage || !authorLink || !sourceLink || !numberLabel || !titleLabel || !descriptionLabel || previewButtons.length !== 2) return;
 
-  const embedOptions = 'autostart=1&autospin=0.15&ui_hint=2&ui_infos=0&ui_controls=1&ui_theme=light&transparent=1&ui_watermark=1&ui_annotations=0&ui_help=0&ui_settings=0&ui_stop=0&ui_vr=0&ui_fullscreen=1';
-  const figures = {
-    'low-poly-doll': {
-      id: '3c560f70c7e842e6ae126d8bc3586c9e',
-      title: 'Low poly Doll (Disco Ballad)',
-      poster: 'images/best-figure-poster.png',
-      credit: 'Low poly Doll (Disco Ballad) · horsewave'
+  const figures = [
+    {
+      key: 'furina',
+      number: '01',
+      name: 'Furina',
+      title: 'Genshin impact - Furina',
+      description: 'Genshin Impact',
+      src: '/images/models/genshin_impact_-_furina.glb',
+      preview: '/images/models/previews/furina.jpg',
+      author: 'X9_YT',
+      authorUrl: 'https://sketchfab.com/X9_YT',
+      sourceUrl: 'https://sketchfab.com/3d-models/genshin-impact-furina-8270f6dcb8c34f77b586d6c7c39afc27'
     },
-    frieren: {
-      id: '84263ccad50e4ade8e56f2aeed7b7966',
-      title: 'Frieren Arcane Casting Action Figure',
-      poster: 'https://media.sketchfab.com/models/84263ccad50e4ade8e56f2aeed7b7966/thumbnails/be0c3ef24e494444a1ea5915d401ee3d/c290808d5277482d8d130818ff8f6fe8.jpeg',
-      credit: 'Frieren Arcane Casting Action Figure · PixForge'
+    {
+      key: 'anya',
+      number: '02',
+      name: 'Anya Forger',
+      title: 'Anya Forger Spy x Family',
+      description: 'Spy × Family',
+      src: '/images/models/anya_forger_spy_x_family.glb',
+      preview: '/images/models/previews/anya.jpg',
+      author: 'hiko9',
+      authorUrl: 'https://sketchfab.com/hiko9',
+      sourceUrl: 'https://sketchfab.com/3d-models/anya-forger-spy-x-family-61d7e6f03318492982c4a8d42f4aff1c'
+    },
+    {
+      key: 'alisa',
+      number: '03',
+      name: 'Alisa Mikhailovna Kujou',
+      title: 'Alisa Mikhailovna Kujou',
+      description: 'Alya Sometimes Hides Her Feelings in Russian',
+      src: '/images/models/alisa_mikhailovna_kujou.glb',
+      preview: '/images/models/previews/alisa.jpg',
+      author: 'NotGamerMx',
+      authorUrl: 'https://sketchfab.com/notgamermx',
+      sourceUrl: 'https://sketchfab.com/3d-models/alisa-mikhailovna-kujou-ffbfa4ababfb471db9a1d075923db6b7'
     }
+  ];
+
+  const licenseLink = document.querySelector('#best-figure-license');
+  let activeIndex = 0;
+
+  const renderPreviews = () => {
+    const leftIndex = (activeIndex + figures.length - 1) % figures.length;
+    const rightIndex = (activeIndex + 1) % figures.length;
+
+    [leftIndex, rightIndex].forEach((figureIndex, sideIndex) => {
+      const button = previewButtons[sideIndex];
+      const figure = figures[figureIndex];
+      button.dataset.figure = figure.key;
+      button.setAttribute('aria-label', `Pilih ${figure.name}`);
+      button.querySelector('img').src = figure.preview;
+      button.querySelector('img').alt = '';
+      button.querySelector('span').textContent = figure.name;
+    });
   };
 
-  toggle.addEventListener('click', () => {
-    const isInteractive = viewer.classList.toggle('is-interactive');
-    toggle.setAttribute('aria-pressed', String(isInteractive));
-    toggle.textContent = isInteractive ? 'Matikan interaksi 3D' : 'Aktifkan interaksi 3D';
+  viewer.addEventListener('load', () => {
+    stage.classList.remove('is-loading', 'is-error');
   });
 
-  frame.addEventListener('load', () => {
-    viewer.classList.remove('is-fallback');
-    viewer.classList.add('is-ready');
+  viewer.addEventListener('error', () => {
+    stage.classList.remove('is-loading');
+    stage.classList.add('is-error');
+    loadingMessage.textContent = 'Model belum bisa dimuat. Coba pilih figure lain.';
   });
 
-  choices.forEach((choice) => {
-    choice.addEventListener('click', () => {
-      const figure = figures[choice.dataset.figure];
-      if (!figure || frame.src.includes(`/models/${figure.id}/embed`)) return;
+  previewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextIndex = figures.findIndex((figure) => figure.key === button.dataset.figure);
+      if (nextIndex < 0 || nextIndex === activeIndex) return;
 
-      viewer.classList.remove('is-ready', 'is-interactive');
-      viewer.classList.add('is-fallback');
-      toggle.setAttribute('aria-pressed', 'false');
-      toggle.textContent = 'Aktifkan interaksi 3D';
-      poster.src = figure.poster;
-      poster.alt = `Pratinjau figure 3D ${figure.title}`;
-      frame.title = `Model 3D ${figure.title}`;
-      credit.textContent = figure.credit;
-      choices.forEach((item) => {
-        const isSelected = item === choice;
-        item.classList.toggle('is-active', isSelected);
-        item.setAttribute('aria-pressed', String(isSelected));
-      });
-
-      frame.src = `https://sketchfab.com/models/${figure.id}/embed?${embedOptions}`;
+      const figure = figures[nextIndex];
+      activeIndex = nextIndex;
+      stage.classList.remove('is-error');
+      stage.classList.add('is-loading');
+      loadingMessage.textContent = `Memuat ${figure.name}…`;
+      viewer.alt = `Figure 3D ${figure.title}`;
+      viewer.src = figure.src;
+      numberLabel.textContent = figure.number;
+      titleLabel.textContent = figure.name;
+      descriptionLabel.textContent = figure.description;
+      authorLink.textContent = figure.author;
+      authorLink.href = figure.authorUrl;
+      sourceLink.href = figure.sourceUrl;
+      if (licenseLink) licenseLink.href = 'https://creativecommons.org/licenses/by/4.0/';
+      renderPreviews();
     });
   });
+
+  renderPreviews();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    viewer.removeAttribute('auto-rotate');
+  }
 })();
