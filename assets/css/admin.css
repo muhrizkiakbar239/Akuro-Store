@@ -45,6 +45,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .logout-btn { width: 100%; }
 
 .admin-main { width: min(1540px, 100%); min-width: 0; margin: 0 auto; padding: 35px clamp(22px, 4vw, 58px) 25px; }
+.admin-store-return { min-height: 46px; padding: 0 17px; position: fixed; z-index: 10; top: 20px; left: 22px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #e8e3ed; border-radius: 13px; color: #63438c; background: #fff; box-shadow: 0 6px 18px #35254112; font-size: 11px; font-weight: 700; text-decoration: none; transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease; }
+.admin-store-return::before { position: absolute; inset: 0; content: ""; transform: translateX(-102%); background: linear-gradient(135deg, #44314f, #745396); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.admin-store-return span { position: relative; z-index: 1; transition: color .2s ease; }
+.admin-store-return:focus-visible { outline: 3px solid #aa91cc; outline-offset: 3px; }
 .admin-music-toggle { width: 46px; height: 46px; padding: 0; position: fixed; z-index: 10; top: 20px; right: 22px; display: grid; place-items: center; border: 1px solid #e8e3ed; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #44314f, #745396); box-shadow: 0 6px 18px #35254124; font-size: 15px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
 .admin-music-toggle:hover { transform: translateY(-2px); box-shadow: 0 9px 22px #35254130; }
 .admin-music-toggle:focus-visible { outline: 3px solid #aa91cc; outline-offset: 3px; }
@@ -217,6 +221,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width: 480px) {
   .admin-main { padding-right: 12px; padding-left: 12px; }
+  .admin-store-return { min-height: 42px; padding: 0 13px; top: 13px; left: 13px; }
   .admin-music-toggle { width: 42px; height: 42px; top: 13px; right: 13px; }
   .admin-products-view { margin-top: 28px; padding-top: 20px; }
   .products-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
@@ -245,6 +250,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .admin-footer span:last-child { display: none; }
   .product-form { padding: 22px 18px; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .admin-store-return:hover { transform: translateX(4px); box-shadow: 0 9px 22px #35254124; }
+  .admin-store-return:hover::before { transform: translateX(0); }
+  .admin-store-return:hover span { color: #fff; }
+}
+.admin-store-return:active { transform: translateX(2px) scale(.98); }
+.admin-store-return:active::before { transform: translateX(0); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .admin-store-return:hover, .admin-store-return:active { transform: none; }
 }
