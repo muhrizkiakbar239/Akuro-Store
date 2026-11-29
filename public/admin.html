@@ -22,11 +22,7 @@
         <source src="../images/sound/backsound-admin.mp3" type="audio/mpeg">
       </audio>
       <span class="sr-only" id="admin-music-status" aria-live="polite"></span>
-      <nav class="admin-section-nav" aria-label="Navigasi admin">
-        <a class="admin-tab active" href="#overview" data-nav="overview" aria-current="page">Homepage</a>
-        <a class="admin-tab" href="#catalog" data-nav="catalog">Produk</a>
-      </nav>
-      <section class="view-section" data-view="overview">
+      <section class="view-section">
         <div class="admin-banner-layout">
           <div class="admin-side-banner admin-side-banner-left" aria-hidden="true">
             <video class="side-banner-video" autoplay muted loop playsinline>
@@ -45,7 +41,7 @@
           </div>
         </div>
       </section>
-      <section class="view-section admin-products-view" data-view="catalog" hidden aria-labelledby="products-title">
+      <section class="view-section admin-products-view" aria-labelledby="products-title">
         <div class="products-heading">
           <div>
             <p class="eyebrow">KELOLA TOKO</p>
@@ -78,7 +74,7 @@
                 </tr>
               </thead>
               <tbody data-products-list>
-                <tr><td class="empty-cell" colspan="6">Pilih menu Produk untuk memuat data.</td></tr>
+                <tr><td class="empty-cell" colspan="6">Memuat produk…</td></tr>
               </tbody>
             </table>
           </div>

@@ -1,6 +1,4 @@
 (() => {
-  const viewSections = Array.from(document.querySelectorAll('[data-view]'));
-  const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
   const productsList = document.querySelector('[data-products-list]');
   const productsStatus = document.querySelector('[data-products-status]');
   const searchInput = document.querySelector('#product-search');
@@ -17,7 +15,6 @@
   });
 
   let products = [];
-  let productsLoaded = false;
   let loading = false;
   let adminVerified = false;
 
@@ -154,7 +151,6 @@
       const payload = await requestJson('/api/admin/products');
       if (!Array.isArray(payload.products)) throw new Error('Data produk dari server tidak valid.');
       products = payload.products;
-      productsLoaded = true;
       renderProducts();
     } catch (error) {
       setProductsStatus(error.message || 'Produk gagal dimuat.', true);
@@ -163,23 +159,6 @@
       loading = false;
       refreshButton.disabled = false;
     }
-  }
-
-  function updateView() {
-    const requestedView = window.location.hash.slice(1);
-    const view = requestedView === 'catalog' ? 'catalog' : 'overview';
-
-    viewSections.forEach((section) => {
-      section.hidden = section.dataset.view !== view;
-    });
-    navLinks.forEach((link) => {
-      const active = link.dataset.nav === view;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-
-    if (view === 'catalog' && !productsLoaded) loadProducts();
   }
 
   function openProductDialog(product = null) {
@@ -227,7 +206,6 @@
         products = products.map((item) => item.id === id ? payload.product : item);
       } else {
         products = [payload.product, ...products];
-        productsLoaded = true;
       }
       renderProducts();
       dialog.close();
@@ -272,6 +250,5 @@
     if (button.dataset.productAction === 'delete') deleteProduct(product);
   });
 
-  window.addEventListener('hashchange', updateView);
-  updateView();
+  loadProducts();
 })();
