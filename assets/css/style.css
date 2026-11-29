@@ -2250,6 +2250,102 @@ html { scroll-padding-top: 120px; }
   }
 }
 
+.site-intro { display: none; }
+html.has-entry-motion .site-intro {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #17141d;
+  animation: site-intro-exit 2s cubic-bezier(.76,0,.24,1) .08s both;
+}
+html.has-entry-motion .site-intro::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(135deg, rgba(20, 16, 27, .84), rgba(24, 17, 34, .68)),
+    url("../../images/homepage.jpg") center 42% / cover;
+  animation: site-intro-backdrop 1.7s cubic-bezier(.2,.7,.2,1) both;
+}
+.site-intro-content {
+  width: min(850px, calc(100% - 36px));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+}
+.site-intro-mark {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e8d9f07a;
+  border-radius: 50%;
+  color: #e7d8f3;
+  font-size: 19px;
+  opacity: 0;
+  animation: site-intro-mark-enter .65s cubic-bezier(.2,.7,.2,1) .18s both;
+}
+.site-intro-brand {
+  color: #fff;
+  font: 800 12px Manrope, sans-serif;
+  letter-spacing: .3em;
+  opacity: 0;
+  animation: site-intro-content-enter .65s cubic-bezier(.2,.7,.2,1) .3s both;
+}
+.site-intro-kicker {
+  margin: 20px 0 15px;
+  color: #d7c9e2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  opacity: 0;
+  animation: site-intro-content-enter .65s cubic-bezier(.2,.7,.2,1) .42s both;
+}
+.site-intro-title {
+  margin: 0;
+  color: #fff;
+  font: 400 clamp(38px, 7vw, 82px)/1.04 var(--serif);
+  letter-spacing: -.045em;
+  opacity: 0;
+  animation: site-intro-content-enter .78s cubic-bezier(.2,.7,.2,1) .54s both;
+}
+.site-intro-title em { color: #eee3f4; font-style: italic; }
+.site-intro-rule {
+  width: 48px;
+  height: 1px;
+  margin-top: 27px;
+  background: #d7c2e8;
+  transform: scaleX(0);
+  animation: site-intro-rule-enter .55s cubic-bezier(.2,.7,.2,1) .94s both;
+}
+@keyframes site-intro-exit {
+  0%, 78% { translate: 0 0; }
+  100% { translate: 0 -105%; visibility: hidden; }
+}
+@keyframes site-intro-backdrop {
+  from { transform: scale(1.035); opacity: .8; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes site-intro-mark-enter {
+  from { opacity: 0; transform: scale(.72) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes site-intro-content-enter {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes site-intro-rule-enter {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
 html.has-entry-motion .site-header {
   animation: site-header-enter .72s cubic-bezier(.2,.7,.2,1) both;
 }
@@ -2277,10 +2373,12 @@ html.has-entry-motion .hero-image-caption {
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes hero-image-enter {
-  from { opacity: .7; transform: scale(1.045); }
+  from { opacity: .7; transform: scale(1.025); }
   to { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
+  html.has-entry-motion .site-intro { display: none; animation: none; }
+  html.has-entry-motion .site-intro *,
   html.has-entry-motion .site-header,
   html.has-entry-motion .hero-copy > *,
   html.has-entry-motion .hero-image,
