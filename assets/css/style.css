@@ -1146,7 +1146,6 @@ html { scroll-padding-top: 120px; }
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #f5f0e9;
-  transition: transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .filtered-product-card p {
   width: fit-content;
@@ -1201,7 +1200,6 @@ html { scroll-padding-top: 120px; }
     border-color: #d9cce8;
     box-shadow: 0 16px 34px #30233b17;
   }
-  .filtered-product-card:hover img { transform: scale(1.035); }
 }
 .product-cart-feedback {
   min-height: 15px;
