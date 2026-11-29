@@ -2268,7 +2268,7 @@ html.has-entry-motion .site-intro::before {
   background:
     linear-gradient(135deg, rgba(20, 16, 27, .84), rgba(24, 17, 34, .68)),
     url("../../images/homepage.jpg") center 42% / cover;
-  animation: site-intro-backdrop 1.7s cubic-bezier(.2,.7,.2,1) both;
+  animation: site-intro-backdrop 1.7s ease-out both;
 }
 .site-intro-content {
   width: min(850px, calc(100% - 36px));
@@ -2295,14 +2295,34 @@ html.has-entry-motion .site-intro::before {
 }
 .site-intro-brand {
   display: inline-block;
+  position: relative;
   color: #fff;
   font-family: "Dancing Script", "Segoe Script", cursive;
   font-size: clamp(52px, 8vw, 76px);
   font-weight: 600;
   letter-spacing: -.055em;
   line-height: 1;
-  text-shadow: 0 2px 10px #0006;
-  animation: site-intro-wordmark-write 1.15s cubic-bezier(.25,.8,.25,1) .25s both;
+}
+.site-intro-written {
+  display: inline-block;
+  clip-path: inset(-5% 100% -5% 0);
+  will-change: clip-path;
+  animation: site-intro-wordmark-write 1.45s cubic-bezier(.42,0,.58,1) .25s both;
+}
+.site-intro-brand::after {
+  position: absolute;
+  top: 65%;
+  left: 0;
+  width: 3px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 9px #fff9;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(18deg);
+  animation: site-intro-pen 1.45s cubic-bezier(.42,0,.58,1) .25s both;
 }
 .site-intro-kicker {
   margin: 20px 0 15px;
@@ -2335,16 +2355,21 @@ html.has-entry-motion .site-intro::before {
   100% { translate: 0 -105%; visibility: hidden; }
 }
 @keyframes site-intro-backdrop {
-  from { transform: scale(1.035); opacity: .8; }
-  to { transform: scale(1); opacity: 1; }
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
 @keyframes site-intro-mark-enter {
   from { opacity: 0; transform: scale(.72) rotate(-12deg); }
   to { opacity: 1; transform: scale(1) rotate(0); }
 }
 @keyframes site-intro-wordmark-write {
-  from { clip-path: inset(0 100% 0 0); }
+  from { clip-path: inset(-5% 100% -5% 0); }
   to { clip-path: inset(-5% -5% -5% 0); }
+}
+@keyframes site-intro-pen {
+  0%, 4% { left: 0; opacity: 0; }
+  8%, 94% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 @keyframes site-intro-content-enter {
   from { opacity: 0; translate: 0 16px; }
@@ -2365,9 +2390,6 @@ html.has-entry-motion .hero-copy > .eyebrow { animation-delay: .12s; }
 html.has-entry-motion .hero-copy > h1 { animation-delay: .24s; }
 html.has-entry-motion .hero-copy > .hero-description { animation-delay: .37s; }
 html.has-entry-motion .hero-copy > .hero-cta { animation-delay: .5s; }
-html.has-entry-motion .hero-image {
-  animation: hero-image-enter 1.15s cubic-bezier(.2,.7,.2,1) .16s both;
-}
 html.has-entry-motion .hero-image-caption {
   opacity: 0;
   animation: hero-content-enter .72s cubic-bezier(.2,.7,.2,1) .65s both;
@@ -2380,16 +2402,11 @@ html.has-entry-motion .hero-image-caption {
   from { opacity: 0; translate: 0 20px; }
   to { opacity: 1; translate: 0 0; }
 }
-@keyframes hero-image-enter {
-  from { opacity: .7; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
-}
 @media (prefers-reduced-motion: reduce) {
   html.has-entry-motion .site-intro { display: none; animation: none; }
   html.has-entry-motion .site-intro *,
   html.has-entry-motion .site-header,
   html.has-entry-motion .hero-copy > *,
-  html.has-entry-motion .hero-image,
   html.has-entry-motion .hero-image-caption {
     opacity: 1;
     animation: none;
