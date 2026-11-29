@@ -9,11 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=7">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=8">
 </head>
 <body class="admin-page">
   <div class="admin-layout-no-sidebar">
     <main class="admin-main">
+      <button class="admin-music-toggle" type="button" aria-label="Putar musik" aria-pressed="false" title="Putar musik">
+        <span class="admin-music-play-icon" aria-hidden="true">▶</span>
+        <span class="admin-music-pause-icon" aria-hidden="true">Ⅱ</span>
+      </button>
+      <audio id="admin-background-music" loop preload="none">
+        <source src="../images/sound/backsound-admin.mp3" type="audio/mpeg">
+      </audio>
+      <span class="sr-only" id="admin-music-status" aria-live="polite"></span>
       <section class="view-section">
         <div class="admin-banner-layout">
           <div class="admin-side-banner admin-side-banner-left" aria-hidden="true">
@@ -35,5 +43,34 @@
       </section>
     </main>
   </div>
+  <script>
+    const musicToggle = document.querySelector('.admin-music-toggle');
+    const backgroundMusic = document.getElementById('admin-background-music');
+    const musicStatus = document.getElementById('admin-music-status');
+
+    musicToggle.addEventListener('click', async () => {
+      if (backgroundMusic.paused) {
+        try {
+          await backgroundMusic.play();
+          musicToggle.setAttribute('aria-label', 'Jeda musik');
+          musicToggle.setAttribute('title', 'Jeda musik');
+          musicToggle.setAttribute('aria-pressed', 'true');
+          musicStatus.textContent = '';
+        } catch {
+          musicStatus.textContent = 'Musik tidak dapat diputar. Periksa file audio dan coba lagi.';
+        }
+        return;
+      }
+
+      backgroundMusic.pause();
+      musicToggle.setAttribute('aria-label', 'Putar musik');
+      musicToggle.setAttribute('title', 'Putar musik');
+      musicToggle.setAttribute('aria-pressed', 'false');
+    });
+
+    backgroundMusic.addEventListener('error', () => {
+      musicStatus.textContent = 'File musik gagal dimuat.';
+    });
+  </script>
 </body>
 </html>
