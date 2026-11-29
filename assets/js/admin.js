@@ -1,51 +1,366 @@
-<<<<<<< HEAD
 (() => {
-  const body = document.querySelector('[data-products-body]');
-  const orders = document.querySelector('[data-orders-list]');
-  const status = document.querySelector('[data-admin-status]');
-  const dialog = document.querySelector('[data-product-dialog]');
-  const form = document.querySelector('[data-product-form]');
+  const $ = (selector) => document.querySelector(selector);
+  const productBody = $('[data-products-body]');
+  const ordersList = $('[data-orders-list]');
+  const recentOrders = $('[data-recent-orders]');
+  const statusMessage = $('[data-admin-status]');
+  const syncState = $('[data-sync-state]');
+  const dialog = $('[data-product-dialog]');
+  const form = $('[data-product-form]');
+  const saveButton = $('[data-save-product]');
+  const productSearch = $('[data-product-search]');
+  const productFilter = $('[data-product-filter]');
+  const categoryFilter = $('[data-category-filter]');
+  const orderSearch = $('[data-order-search]');
+  const orderFilter = $('[data-order-filter]');
+  const refreshInterval = 15000;
+  const orderLabels = { pending: 'Menunggu', confirmed: 'Dikonfirmasi', fulfilled: 'Selesai', cancelled: 'Dibatalkan' };
+  const pageCopy = {
+    overview: ['Ringkasan toko', 'Pantau performa toko dan kelola aktivitas terbaru.'],
+    catalog: ['Katalog produk', 'Atur inventaris, harga, dan visibilitas produk.'],
+    orders: ['Pesanan toko', 'Kelola transaksi dan pantau status pesanan pelanggan.']
+  };
   let products = [];
+  let allOrders = [];
+  let refreshInProgress = false;
+  let refreshTimer;
 
-  const money = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const money = (value) => new Intl.NumberFormat('id-ID', {
+    style: 'currency', currency: 'IDR', maximumFractionDigits: 0
+  }).format(Number(value) || 0);
+  const productImageSource = (image) => /^images\//.test(image) ? `../${image}` : image;
+
+  function setMessage(message, isError = false) {
+    statusMessage.textContent = message;
+    statusMessage.classList.toggle('is-error', isError);
+  }
+
+  function setSyncState(label, isError = false) {
+    syncState.textContent = label;
+    syncState.closest('.live-indicator').classList.toggle('is-error', isError);
+  }
+
   async function request(url, options) {
     const response = await window.AkuroAuth.request(url, options);
     const payload = await response.json().catch(() => null);
     if (!response.ok) {
-      if (response.status === 401 || response.status === 403) throw new Error('Sesi admin tidak valid atau akun belum diberi role admin.');
-      throw new Error(payload?.error || 'Permintaan admin gagal.');
+      if (response.status === 401 || response.status === 403) {
+        throw new Error(payload?.error || 'Sesi tidak valid atau akun ini belum memiliki akses admin.');
+      }
+      throw new Error(payload?.error || 'Permintaan gagal. Silakan coba lagi.');
     }
     return payload || {};
   }
-  const showError = (message) => { status.textContent = message; status.className = 'admin-status is-error'; };
 
-  async function load() {
-    try {
-      const [productData, orderData] = await Promise.all([request('/api/admin/products'), request('/api/admin/orders')]);
-      products = productData.products || [];
-      body.innerHTML = products.map((product) => `<tr><td><strong>${product.name}</strong></td><td>${product.category}</td><td>${money(product.price)}</td><td><span class="admin-pill ${product.active ? 'is-active' : ''}">${product.active ? 'Aktif' : 'Nonaktif'}</span></td><td><button class="admin-text-button" data-edit="${product.id}">Edit</button><button class="admin-text-button is-danger" data-delete="${product.id}">Hapus</button></td></tr>`).join('') || '<tr><td colspan="5">Belum ada produk.</td></tr>';
-      orders.innerHTML = (orderData.orders || []).slice(0, 8).map((order) => `<div class="admin-order"><div><strong>${order.profiles?.display_name || 'Pelanggan'}</strong><small>${new Date(order.created_at).toLocaleDateString('id-ID')}</small></div><div><b>${money(order.total_amount)}</b><select data-order-status="${order.id}"><option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option><option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Dikonfirmasi</option><option value="fulfilled" ${order.status === 'fulfilled' ? 'selected' : ''}>Selesai</option><option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Dibatalkan</option></select></div></div>`).join('') || '<p>Belum ada pesanan.</p>';
-      status.textContent = '';
-    } catch (error) { showError(error.message || 'Panel admin belum bisa dimuat.'); }
+  function activeView() {
+    const requested = window.location.hash.slice(1);
+    return Object.prototype.hasOwnProperty.call(pageCopy, requested) ? requested : 'overview';
   }
 
-  document.addEventListener('click', async (event) => {
-    const edit = event.target.closest('[data-edit]');
-    const remove = event.target.closest('[data-delete]');
-    if (edit) {
-      const product = products.find((item) => item.id === edit.dataset.edit);
-      if (!product) return;
-      Object.entries({ id: product.id, name: product.name, category: product.category, price: product.price, image: product.image_url || product.image, active: product.active }).forEach(([key, value]) => { const field = form.elements[key]; if (field) field.type === 'checkbox' ? field.checked = value : field.value = value; });
-      dialog.querySelector('[data-product-dialog-title]').textContent = 'Edit produk'; dialog.showModal();
+  function updateView() {
+    const view = activeView();
+    document.querySelectorAll('[data-view]').forEach((section) => {
+      section.hidden = section.dataset.view !== view;
+    });
+    document.querySelectorAll('[data-nav]').forEach((link) => {
+      const active = link.dataset.nav === view;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    $('[data-page-title]').textContent = pageCopy[view][0];
+    $('[data-page-subtitle]').textContent = pageCopy[view][1];
+  }
+
+  function updateMetrics() {
+    const pending = allOrders.filter((order) => order.status === 'pending').length;
+    $('[data-metric-products]').textContent = String(products.length);
+    $('[data-metric-active]').textContent = String(products.filter((product) => product.active).length);
+    $('[data-metric-orders]').textContent = String(allOrders.length);
+    $('[data-metric-pending]').textContent = String(pending);
+    $('[data-metric-revenue]').textContent = money(allOrders.reduce((sum, order) => sum + Number(order.total_amount || 0), 0));
+    $('[data-nav-products]').textContent = String(products.length);
+    $('[data-nav-orders]').textContent = String(allOrders.length);
+  }
+
+  function productRows() {
+    const query = productSearch.value.trim().toLocaleLowerCase('id');
+    const activeFilter = productFilter.value;
+    const category = categoryFilter.value;
+    const filtered = products.filter((product) => {
+      const matchesQuery = !query || `${product.name} ${product.category} ${product.slug}`.toLocaleLowerCase('id').includes(query);
+      const matchesStatus = activeFilter === 'all' || (activeFilter === 'active' ? product.active : !product.active);
+      return matchesQuery && matchesStatus && (category === 'all' || product.category === category);
+    });
+
+    productBody.innerHTML = filtered.map((product) => {
+      const image = product.image_url || product.image || '';
+      return `<tr>
+        <td><div class="product-cell">${image
+          ? `<img class="product-thumb" src="${escapeHtml(productImageSource(image))}" alt="" loading="lazy">`
+          : '<span class="product-thumb product-thumb-empty" aria-hidden="true">✦</span>'}
+          <span class="product-info"><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.slug || '')}</small></span></div></td>
+        <td>${escapeHtml(product.category)}</td>
+        <td class="price-cell">${money(product.price)}</td>
+        <td><span class="pill ${product.active ? 'active' : 'inactive'}"><span></span>${product.active ? 'Aktif' : 'Nonaktif'}</span></td>
+        <td><span class="pill ${product.featured ? 'featured' : 'plain'}">${product.featured ? '✦ Unggulan' : '—'}</span></td>
+        <td><div class="table-actions"><button type="button" data-edit="${escapeHtml(product.id)}">Edit</button><button type="button" class="danger" data-delete="${escapeHtml(product.id)}">Hapus</button></div></td>
+      </tr>`;
+    }).join('') || '<tr><td class="empty-cell" colspan="6">Tidak ada produk yang cocok dengan pencarian ini.</td></tr>';
+
+    $('[data-product-count]').textContent = `${filtered.length} dari ${products.length} produk`;
+    $('[data-product-pagination]').textContent = `Menampilkan ${filtered.length} produk`;
+  }
+
+  function statusPill(status) {
+    return `<span class="pill order-${escapeHtml(status)}"><span></span>${escapeHtml(orderLabels[status] || status)}</span>`;
+  }
+
+  function formatDate(date) {
+    const parsed = new Date(date);
+    return Number.isNaN(parsed.getTime()) ? 'Tanggal tidak tersedia' : new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    }).format(parsed);
+  }
+
+  function customerName(order) {
+    return order.profiles?.display_name || 'Pelanggan';
+  }
+
+  function orderRow(order) {
+    return `<tr>
+      <td><span class="customer-name"><span class="order-avatar">${escapeHtml(customerName(order).slice(0, 1).toLocaleUpperCase('id'))}</span>${escapeHtml(customerName(order))}</span></td>
+      <td><span class="order-id">#${escapeHtml(order.id.slice(0, 8).toLocaleUpperCase())}</span></td>
+      <td>${escapeHtml(formatDate(order.created_at))}</td>
+      <td class="price-cell">${money(order.total_amount)}</td>
+      <td>${statusPill(order.status)}</td>
+    </tr>`;
+  }
+
+  function renderRecentOrders() {
+    recentOrders.innerHTML = allOrders.slice(0, 5).map(orderRow).join('')
+      || '<tr><td colspan="5" class="empty-cell">Belum ada pesanan masuk.</td></tr>';
+  }
+
+  function renderOrders() {
+    const query = orderSearch.value.trim().toLocaleLowerCase('id');
+    const filtered = allOrders.filter((order) => {
+      const matchesStatus = orderFilter.value === 'all' || order.status === orderFilter.value;
+      const matchesQuery = !query || `${order.id} ${customerName(order)}`.toLocaleLowerCase('id').includes(query);
+      return matchesStatus && matchesQuery;
+    });
+    ordersList.innerHTML = filtered.map((order) => {
+      const items = (order.order_items || []).map((item) =>
+        `${item.products?.name || 'Produk'} × ${item.quantity}`
+      ).join(', ');
+      return `<article class="order-card">
+        <div class="order-card-top"><div class="order-customer"><span class="order-avatar">${escapeHtml(customerName(order).slice(0, 1).toLocaleUpperCase('id'))}</span><span><b>${escapeHtml(customerName(order))}</b><small>#${escapeHtml(order.id.slice(0, 8).toLocaleUpperCase())} · ${escapeHtml(formatDate(order.created_at))}</small></span></div><strong class="order-total">${money(order.total_amount)}</strong></div>
+        <p class="order-items">${escapeHtml(items || 'Detail item tidak tersedia')}</p>
+        <div class="order-card-bottom">${statusPill(order.status)}<label class="status-control"><span>Ubah status</span><select data-order-status="${escapeHtml(order.id)}" aria-label="Ubah status pesanan ${escapeHtml(order.id.slice(0, 8))}">${Object.entries(orderLabels).map(([value, label]) => `<option value="${value}"${order.status === value ? ' selected' : ''}>${label}</option>`).join('')}</select></label></div>
+      </article>`;
+    }).join('') || '<div class="empty-orders">Belum ada pesanan yang cocok.</div>';
+    $('[data-orders-summary]').textContent = `${filtered.length} dari ${allOrders.length} pesanan`;
+  }
+
+  function renderData() {
+    updateMetrics();
+    productRows();
+    renderRecentOrders();
+    renderOrders();
+  }
+
+  async function refreshData({ silent = false } = {}) {
+    if (refreshInProgress || document.hidden) return;
+    refreshInProgress = true;
+    if (!silent) setSyncState('Memperbarui…');
+    try {
+      const [productData, orderData] = await Promise.all([
+        request('/api/admin/products'),
+        request('/api/admin/orders')
+      ]);
+      if (!Array.isArray(productData.products) || !Array.isArray(orderData.orders)) {
+        throw new Error('Format data dari server tidak sesuai.');
+      }
+      products = productData.products;
+      allOrders = orderData.orders;
+      renderData();
+      const time = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+      setSyncState(`Diperbarui ${time}`);
+      setMessage('');
+    } catch (error) {
+      setSyncState('Koneksi bermasalah', true);
+      setMessage(error.message || 'Data dashboard gagal dimuat.', true);
+    } finally {
+      refreshInProgress = false;
     }
-    if (remove && confirm('Hapus produk ini?')) { try { await request('/api/admin/products', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: remove.dataset.delete }) }); await load(); } catch (error) { showError(error.message); } }
+  }
+
+  function exportCsv(filename, rows) {
+    const content = rows.map((row) => row.map((value) => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const blob = new Blob(['\ufeff', content], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function resetProductForm() {
+    form.reset();
+    form.elements.id.value = '';
+    form.elements.active.checked = true;
+    $('[data-product-dialog-title]').textContent = 'Tambah produk';
+  }
+
+  function openProductEditor(product) {
+    resetProductForm();
+    if (product) {
+      form.elements.id.value = product.id;
+      form.elements.name.value = product.name;
+      form.elements.category.value = product.category;
+      form.elements.price.value = product.price;
+      form.elements.image.value = product.image_url || product.image || '';
+      form.elements.active.checked = Boolean(product.active);
+      form.elements.featured.checked = Boolean(product.featured);
+      $('[data-product-dialog-title]').textContent = 'Edit produk';
+    }
+    dialog.showModal();
+  }
+
+  async function saveProduct(event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    data.price = Number(data.price);
+    data.active = form.elements.active.checked;
+    data.featured = form.elements.featured.checked;
+    const id = data.id;
+    delete data.id;
+    saveButton.disabled = true;
+    saveButton.textContent = 'Menyimpan…';
+    try {
+      await request('/api/admin/products', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(id ? { ...data, id } : data)
+      });
+      dialog.close();
+      setMessage('Produk berhasil disimpan.');
+      await refreshData();
+    } catch (error) {
+      setMessage(error.message || 'Produk gagal disimpan.', true);
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = 'Simpan produk';
+    }
+  }
+
+  async function deleteProduct(button) {
+    if (!window.confirm('Hapus produk ini? Tindakan ini tidak dapat dibatalkan.')) return;
+    button.disabled = true;
+    try {
+      await request('/api/admin/products', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: button.dataset.delete })
+      });
+      setMessage('Produk berhasil dihapus.');
+      await refreshData();
+    } catch (error) {
+      setMessage(error.message || 'Produk gagal dihapus.', true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function updateOrderStatus(select) {
+    const order = allOrders.find((item) => item.id === select.dataset.orderStatus);
+    if (!order) return;
+    const previousStatus = order.status;
+    const nextStatus = select.value;
+    select.disabled = true;
+    order.status = nextStatus;
+    renderData();
+    try {
+      await request('/api/admin/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: order.id, status: nextStatus })
+      });
+      setMessage('Status pesanan berhasil diperbarui.');
+      await refreshData();
+    } catch (error) {
+      order.status = previousStatus;
+      renderData();
+      setMessage(error.message || 'Status pesanan gagal diperbarui.', true);
+    } finally {
+      select.disabled = false;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    const editButton = target.closest('[data-edit]');
+    const deleteButton = target.closest('[data-delete]');
+    if (editButton) {
+      const product = products.find((item) => item.id === editButton.dataset.edit);
+      if (product) openProductEditor(product);
+    } else if (deleteButton) {
+      deleteProduct(deleteButton);
+    } else if (target.closest('[data-product-add]')) {
+      openProductEditor();
+    } else if (target.closest('[data-dialog-close]')) {
+      dialog.close();
+    } else if (target.closest('[data-refresh]')) {
+      refreshData();
+    } else if (target.closest('[data-export-products]')) {
+      exportCsv('akuro-produk.csv', [
+        ['Nama', 'Slug', 'Kategori', 'Harga', 'Aktif', 'Unggulan', 'Gambar'],
+        ...products.map((product) => [product.name, product.slug, product.category, product.price, product.active, product.featured, product.image_url || product.image])
+      ]);
+    } else if (target.closest('[data-export-orders]')) {
+      exportCsv('akuro-pesanan.csv', [
+        ['ID', 'Pelanggan', 'Tanggal', 'Status', 'Total', 'Produk'],
+        ...allOrders.map((order) => [
+          order.id, customerName(order), order.created_at, order.status, order.total_amount,
+          (order.order_items || []).map((item) => `${item.products?.name || 'Produk'} x${item.quantity}`).join('; ')
+        ])
+      ]);
+    } else if (target.closest('[data-admin-logout]')) {
+      window.AkuroAuth.clearSession();
+      window.location.assign('login.html');
+    }
   });
-  document.querySelector('[data-product-add]').addEventListener('click', () => { form.reset(); form.elements.id.value = ''; form.elements.active.checked = true; dialog.querySelector('[data-product-dialog-title]').textContent = 'Tambah produk'; dialog.showModal(); });
-  form.addEventListener('submit', async (event) => { event.preventDefault(); const data = Object.fromEntries(new FormData(form)); data.price = Number(data.price); data.active = form.elements.active.checked; const id = data.id; delete data.id; try { await request('/api/admin/products', { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(id ? { ...data, id } : data) }); dialog.close(); load(); } catch (error) { showError(error.message); } });
-  document.addEventListener('change', async (event) => { const select = event.target.closest('[data-order-status]'); if (!select) return; try { await request('/api/admin/orders', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: select.dataset.orderStatus, status: select.value }) }); status.textContent = 'Status pesanan diperbarui.'; } catch (error) { showError(error.message); } });
-  document.querySelector('[data-admin-logout]').addEventListener('click', () => { window.AkuroAuth.clearSession(); window.location.assign('login.html'); });
-  load();
+
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('[data-order-status]');
+    if (select) updateOrderStatus(select);
+  });
+  [productSearch, productFilter, categoryFilter].forEach((element) => {
+    element.addEventListener(element.tagName === 'INPUT' ? 'input' : 'change', productRows);
+  });
+  [orderSearch, orderFilter].forEach((element) => {
+    element.addEventListener(element.tagName === 'INPUT' ? 'input' : 'change', renderOrders);
+  });
+  form.addEventListener('submit', saveProduct);
+  window.addEventListener('hashchange', updateView);
+  window.addEventListener('focus', () => refreshData({ silent: true }));
+  document.addEventListener('visibilitychange', () => {
+    window.clearInterval(refreshTimer);
+    if (!document.hidden) {
+      refreshData({ silent: true });
+      refreshTimer = window.setInterval(() => refreshData({ silent: true }), refreshInterval);
+    }
+  });
+
+  $('[data-current-date]').textContent = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  }).format(new Date());
+  updateView();
+  refreshData();
+  refreshTimer = window.setInterval(() => refreshData({ silent: true }), refreshInterval);
 })();
-=======
-(()=>{const $=s=>document.querySelector(s),body=$('[data-products-body]'),ordersBox=$('[data-orders-list]'),status=$('[data-admin-status]'),dialog=$('[data-product-dialog]'),form=$('[data-product-form]'),search=$('[data-product-search]'),filter=$('[data-product-filter]'),categoryFilter=$('[data-category-filter]'),orderSearch=$('[data-order-search]'),orderFilter=$('[data-order-filter]');let products=[],allOrders=[];const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=v=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v)||0),request=(url,options)=>window.AkuroAuth.request(url,options);function setAdminView(){const view=(location.hash||'#overview').replace('#','');const valid=['overview','catalog','orders'].includes(view)?view:'overview';const metrics=document.querySelector('.metrics-grid'),catalog=document.querySelector('.catalog-panel'),orders=document.querySelector('.orders-panel'),headerTitle=document.querySelector('.admin-header h1'),subtitle=document.querySelector('.header-subtitle');metrics.style.display=valid==='overview'?'grid':'none';catalog.style.display=valid==='orders'?'none':'';orders.style.display=valid==='catalog'?'none':'';headerTitle.textContent=valid==='catalog'?'Manajemen produk':valid==='orders'?'Pesanan toko':'Ringkasan toko';subtitle.textContent=valid==='catalog'?'Kelola katalog, harga, publikasi dan produk unggulan.':valid==='orders'?'Pantau transaksi pelanggan dan perbarui status pesanan.':'Semua aktivitas toko dalam satu ruang kerja.';document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===valid));if(valid==='catalog')catalog.scrollIntoView({behavior:'smooth',block:'start'});if(valid==='orders')orders.scrollIntoView({behavior:'smooth',block:'start'});}function message(t,isError=false){status.textContent=t;status.className='status-message'+(isError?' is-error':'');}function resetMetrics(){ $('[data-metric-products]').textContent='0'; $('[data-metric-active]').textContent='0'; $('[data-metric-orders]').textContent='0'; $('[data-metric-revenue]').textContent=money(0); }function csv(rows){if(!rows.length)return;const text=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'});a.href=URL.createObjectURL(blob);a.download='akuro-export-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}function renderProducts(){const q=search.value.trim().toLowerCase(),f=filter.value,c=categoryFilter.value;const list=products.filter(p=>(!q||String(p.name+' '+p.category+' '+p.slug).toLowerCase().includes(q))&&(f==='all'||(f==='active'?p.active:!p.active))&&(c==='all'||p.category===c));body.innerHTML=list.map(p=>'<tr><td><div class="product-cell">'+(p.image_url?'<img class="product-thumb" src="'+esc(p.image_url)+'" alt="" loading="lazy">':'<div class="product-thumb fallback">—</div>')+'<div><strong>'+esc(p.name)+'</strong><small>'+esc(p.slug||'')+'</small></div></div></td><td>'+esc(p.category)+'</td><td class="price-cell">'+money(p.price)+'</td><td><span class="pill '+(p.active?'active':'inactive')">'+(p.active?'Aktif':'Nonaktif')+'</span></td><td><span class="pill '+(p.featured?'featured':'plain')">'+(p.featured?'Unggulan':'—')+'</span></td><td><div class="table-actions"><button data-edit="'+esc(p.id)+'">Edit</button><button class="danger" data-delete="'+esc(p.id)+'">Hapus</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty-cell">Tidak ada produk untuk filter ini.</td></tr>'; $('[data-product-count]').textContent=list.length+' item';$('[data-product-pagination]').textContent='Menampilkan '+list.length+' dari '+products.length;$('[data-nav-products]').textContent=products.length;}function renderOrders(){const q=orderSearch.value.trim().toLowerCase(),f=orderFilter.value;const list=allOrders.filter(o=>(f==='all'||o.status===f)&&(!q||String(o.id+' '+(o.profiles?.display_name||'')).toLowerCase().includes(q)));$('[data-nav-orders]').textContent=allOrders.length;$('[data-orders-summary]').textContent=list.length+' dari '+allOrders.length+' pesanan';ordersBox.innerHTML=list.map(o=>{const name=o.profiles?.display_name||'Pelanggan',items=(o.order_items||[]).map(x=>(x.products?.name||'Produk')+' × '+x.quantity).join(', '),date=new Date(o.created_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});return '<article class="order-card"><div class="order-top"><div class="order-customer"><span class="order-avatar">'+esc(name.slice(0,1).toUpperCase())+'</span><div><b>'+esc(name)+'</b><small>'+date+' · #'+esc(o.id.slice(0,8))+'</small></div></div><strong class="order-total">'+money(o.total_amount)+'</strong></div><div class="order-items">'+esc(items||'Detail item tidak tersedia')+'</div><div class="order-bottom"><span class="pill order-'+esc(o.status)+'">'+esc({pending:'Pending',confirmed:'Dikonfirmasi',fulfilled:'Selesai',cancelled:'Dibatalkan'}[o.status]||o.status)+'</span><label class="status-control">Ubah status<select data-order-status="'+esc(o.id)+'"><option value="pending" '+(o.status==='pending'?'selected':'')+'>Pending</option><option value="confirmed" '+(o.status==='confirmed'?'selected':'')+'>Dikonfirmasi</option><option value="fulfilled" '+(o.status==='fulfilled'?'selected':'')+'>Selesai</option><option value="cancelled" '+(o.status==='cancelled'?'selected':'')+'>Dibatalkan</option></select></label></div></article>';}).join('')||'<div class="empty-orders">Belum ada pesanan yang cocok.</div>';}async function load(){resetMetrics();message('Memuat data toko…');try{const [pr,or]=await Promise.all([request('/api/admin/products'),request('/api/admin/orders')]);if(!pr.ok||!or.ok)throw new Error('Data gagal dimuat. '+(pr.status===403||or.status===403?'Periksa akses admin.':''));const pd=await pr.json(),od=await or.json();products=pd.products||[];allOrders=od.orders||[];$('[data-metric-products]').textContent=products.length;$('[data-metric-active]').textContent=products.filter(p=>p.active).length;$('[data-metric-orders]').textContent=allOrders.length;$('[data-metric-revenue]').textContent=money(allOrders.reduce((sum,o)=>sum+(Number(o.total_amount)||0),0));renderProducts();renderOrders();message('Data diperbarui · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));}catch(e){products=[];allOrders=[];renderProducts();renderOrders();message(e.message||'Dashboard tidak dapat dimuat.',true);}}document.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const p=products.find(x=>x.id===edit.dataset.edit);if(!p)return;Object.entries({id:p.id,name:p.name,category:p.category,price:p.price,image:p.image_url||p.image,active:p.active,featured:p.featured}).forEach(([k,v])=>{const field=form.elements[k];if(field)field.type==='checkbox'?field.checked=!!v:field.value=v??'';});$('[data-product-dialog-title]').textContent='Edit produk';dialog.showModal();}if(del&&confirm('Hapus produk ini? Tindakan ini tidak dapat dibatalkan.')){try{const r=await request('/api/admin/products',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:del.dataset.delete})});if(!r.ok)throw new Error((await r.json()).error||'Penghapusan gagal');await load();}catch(x){message(x.message,true);}}if(e.target.closest('[data-product-add]')){form.reset();form.elements.id.value='';form.elements.active.checked=true;$('[data-product-dialog-title]').textContent='Tambah produk';dialog.showModal();}if(e.target.closest('[data-dialog-close]'))dialog.close();if(e.target.closest('[data-refresh]'))load();if(e.target.closest('[data-export-products]'))csv([['Nama','Slug','Kategori','Harga','Aktif','Unggulan','Gambar'],...products.map(p=>[p.name,p.slug,p.category,p.price,p.active,p.featured,p.image_url])]);if(e.target.closest('[data-export-orders]'))csv([['ID','Pelanggan','Tanggal','Status','Total','Items'],...allOrders.map(o=>[o.id,o.profiles?.display_name,new Date(o.created_at).toLocaleString('id-ID'),o.status,o.total_amount,(o.order_items||[]).map(i=>(i.products?.name||'Item')+' x'+i.quantity).join('; ')])]);});[search,filter,categoryFilter].forEach(el=>el.addEventListener('input',renderProducts));[orderSearch,orderFilter].forEach(el=>el.addEventListener('input',renderOrders));form.addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));data.price=Number(data.price);data.active=form.elements.active.checked;data.featured=form.elements.featured.checked;const id=data.id;delete data.id;try{const r=await request('/api/admin/products',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(id?{...data,id}:data)});if(!r.ok)throw new Error((await r.json()).error||'Produk gagal disimpan.');dialog.close();await load();}catch(x){message(x.message,true);}});document.addEventListener('change',async e=>{const s=e.target.closest('[data-order-status]');if(!s)return;const previous=allOrders.find(o=>o.id===s.dataset.orderStatus)?.status;try{const r=await request('/api/admin/orders',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.dataset.orderStatus,status:s.value})});if(!r.ok)throw new Error('Status gagal diperbarui.');const o=allOrders.find(x=>x.id===s.dataset.orderStatus);if(o)o.status=s.value;renderOrders();message('Status pesanan berhasil diperbarui.');}catch(x){s.value=previous||'pending';message(x.message,true);}});$('[data-admin-logout]').addEventListener('click',()=>{window.AkuroAuth.clearSession();window.location.assign('login.html');});$('[data-current-date]').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});window.addEventListener('hashchange',setAdminView);setAdminView();load();})();
->>>>>>> 6d7b40060d493b97362820c311a1c59ac5951bec

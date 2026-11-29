@@ -1,28 +1,119 @@
-<<<<<<< HEAD
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin — AKURO</title>
-  <link rel="stylesheet" href="../assets/css/style.css?v=43">
+  <meta name="theme-color" content="#f6f4f8">
+  <meta name="description" content="Kelola katalog dan pesanan AKURO Store.">
+  <title>Dashboard Admin — AKURO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=3">
 </head>
 <body class="admin-page">
-  <main class="admin-shell">
-    <header class="admin-topbar">
-      <div><p class="eyebrow">AKURO / ADMIN</p><h1>Panel toko</h1><p>Kelola katalog dan pantau pesanan dari satu tempat.</p></div>
-      <div class="admin-top-actions"><a href="../index.html">Lihat toko</a><button type="button" data-admin-logout>Keluar</button></div>
-    </header>
-    <p class="admin-status" data-admin-status role="status"></p>
-    <section class="admin-grid">
-      <article class="admin-card admin-products-card"><div class="admin-card-heading"><div><p class="eyebrow">KATALOG</p><h2>Produk</h2></div><button class="admin-primary" type="button" data-product-add>Tambah produk</button></div><div class="admin-table-wrap"><table><thead><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Status</th><th></th></tr></thead><tbody data-products-body></tbody></table></div></article>
-      <article class="admin-card"><div class="admin-card-heading"><div><p class="eyebrow">PENJUALAN</p><h2>Pesanan terbaru</h2></div></div><div class="admin-orders" data-orders-list></div></article>
-    </section>
-  </main>
-  <dialog class="admin-dialog" data-product-dialog><form method="dialog" data-product-form><button class="admin-dialog-close" value="cancel" aria-label="Tutup">×</button><p class="eyebrow">KATALOG</p><h2 data-product-dialog-title>Tambah produk</h2><input type="hidden" name="id"><label>Nama<input name="name" required></label><label>Kategori<select name="category" required><option value="">Pilih kategori</option><option value="Figure & Model Kit">Figure & Model Kit</option><option value="Goods & Merchandise">Goods & Merchandise</option></select></label><label>Harga (IDR)<input name="price" type="number" min="0" required></label><label>Gambar URL atau path<input name="image" placeholder="images/produk.jpg" required></label><label class="admin-check"><input name="active" type="checkbox" checked> Aktif ditampilkan</label><button class="admin-primary" value="default">Simpan produk</button></form></dialog>
-  <script src="../assets/js/auth-session.js?v=2"></script><script src="../assets/js/admin.js?v=2"></script>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="../index.html" aria-label="AKURO, buka storefront">
+        <span class="brand-mark">A</span>
+        <span><b>AKURO</b><small>STORE ADMIN</small></span>
+      </a>
+      <nav class="admin-nav" aria-label="Navigasi dashboard">
+        <span class="nav-caption">WORKSPACE</span>
+        <a class="nav-link active" href="#overview" data-nav="overview"><span class="nav-icon">⌂</span>Ringkasan</a>
+        <a class="nav-link" href="#catalog" data-nav="catalog"><span class="nav-icon">▤</span>Produk <em data-nav-products>0</em></a>
+        <a class="nav-link" href="#orders" data-nav="orders"><span class="nav-icon">▧</span>Pesanan <em data-nav-orders>0</em></a>
+        <span class="nav-caption nav-caption-account">AKUN</span>
+        <a class="nav-link" href="../index.html"><span class="nav-icon">↗</span>Lihat storefront</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-user"><span class="user-avatar">A</span><span><b>Administrator</b><small>AKURO Store</small></span></div>
+        <button class="logout-btn" type="button" data-admin-logout><span class="nav-icon">↪</span>Keluar</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <div class="eyebrow">AKURO <span>/</span> ADMIN</div>
+          <h1 data-page-title>Ringkasan toko</h1>
+          <p class="header-subtitle" data-page-subtitle>Pantau performa toko dan kelola aktivitas terbaru.</p>
+        </div>
+        <div class="header-actions">
+          <div class="live-indicator"><span class="live-dot"></span><span data-sync-state>Terhubung</span></div>
+          <span class="date-label" data-current-date></span>
+          <button class="icon-button refresh-button" type="button" data-refresh aria-label="Perbarui data" title="Perbarui data">↻</button>
+          <a class="btn-light storefront-button" href="../index.html">Lihat toko <span>↗</span></a>
+        </div>
+      </header>
+
+      <p class="status-message" data-admin-status role="status" aria-live="polite"></p>
+
+      <section class="view-section" data-view="overview">
+        <div class="welcome-banner">
+          <div><span class="banner-kicker">RUANG KENDALI AKURO</span><h2>Halo, Admin <span>✦</span></h2><p>Ringkasan toko diperbarui otomatis saat dashboard terbuka.</p></div>
+          <a class="banner-link" href="#catalog">Kelola katalog <span>→</span></a>
+          <span class="banner-orb" aria-hidden="true"></span>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-violet">▤</span><span class="metric-label">Total produk</span></div><strong class="metric-value" data-metric-products>—</strong><span class="metric-foot"><span data-metric-active>—</span> produk aktif di toko</span></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-green">◉</span><span class="metric-label">Pesanan masuk</span></div><strong class="metric-value" data-metric-orders>—</strong><span class="metric-foot"><span data-metric-pending>—</span> menunggu diproses</span></article>
+          <article class="metric-card metric-revenue"><div class="metric-top"><span class="metric-icon icon-gold">↗</span><span class="metric-label">Nilai seluruh pesanan</span></div><strong class="metric-value compact" data-metric-revenue>—</strong><span class="metric-foot">Akumulasi nilai order</span></article>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">AKTIVITAS TERBARU</div><h2>Pesanan terbaru</h2><p class="panel-subtitle">Pantau transaksi yang masuk ke toko.</p></div><a class="text-link" href="#orders">Lihat semua <span>→</span></a></div>
+          <div class="table-wrap">
+            <table class="data-table orders-table"><thead><tr><th>Pelanggan</th><th>ID pesanan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead><tbody data-recent-orders></tbody></table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view-section" data-view="catalog" hidden>
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">INVENTARIS</div><h2>Katalog produk</h2><p class="panel-subtitle">Tambah, perbarui, dan atur visibilitas produk toko.</p></div><div class="heading-actions"><button class="btn-light" type="button" data-export-products>↓ <span>Ekspor CSV</span></button><button class="btn-primary" type="button" data-product-add><span>＋</span> Tambah produk</button></div></div>
+          <div class="catalog-tools">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" data-product-search placeholder="Cari nama atau kategori produk" aria-label="Cari produk"></label>
+            <select data-product-filter aria-label="Filter status produk"><option value="all">Semua status</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select>
+            <select data-category-filter aria-label="Filter kategori"><option value="all">Semua kategori</option><option value="Figure &amp; Model Kit">Figure &amp; Model Kit</option><option value="Goods &amp; Merchandise">Goods &amp; Merchandise</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table products-table"><thead><tr><th>PRODUK</th><th>KATEGORI</th><th>HARGA</th><th>STATUS</th><th>UNGGULAN</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody data-products-body></tbody></table>
+          </div>
+          <div class="table-footer"><span data-product-count>0 produk</span><span data-product-pagination>—</span></div>
+        </section>
+      </section>
+
+      <section class="view-section" data-view="orders" hidden>
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">TRANSAKSI</div><h2>Semua pesanan</h2><p class="panel-subtitle">Periksa detail transaksi dan perbarui status pesanan.</p></div><button class="btn-light" type="button" data-export-orders>↓ <span>Ekspor CSV</span></button></div>
+          <div class="catalog-tools">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" data-order-search placeholder="Cari pelanggan atau ID pesanan" aria-label="Cari pesanan"></label>
+            <select data-order-filter aria-label="Filter status pesanan"><option value="all">Semua status</option><option value="pending">Menunggu</option><option value="confirmed">Dikonfirmasi</option><option value="fulfilled">Selesai</option><option value="cancelled">Dibatalkan</option></select>
+          </div>
+          <div class="orders-list" data-orders-list></div>
+          <div class="table-footer"><span data-orders-summary>0 pesanan</span><span>Data pesanan terbaru</span></div>
+        </section>
+      </section>
+
+      <footer class="admin-footer"><span>© 2026 AKURO Store</span><span>Dirancang untuk mengelola koleksi favoritmu.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="product-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+    <form class="product-form" data-product-form>
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Tutup">×</button>
+      <div class="dialog-head"><div class="eyebrow">KATALOG AKURO</div><h2 id="product-dialog-title" data-product-dialog-title>Tambah produk</h2><p>Lengkapi detail produk di bawah ini.</p></div>
+      <input type="hidden" name="id">
+      <label>Nama produk<input name="name" required minlength="2" maxlength="120" placeholder="Contoh: Figure karakter"></label>
+      <label>Kategori<select name="category" required><option value="">Pilih kategori</option><option value="Figure &amp; Model Kit">Figure &amp; Model Kit</option><option value="Goods &amp; Merchandise">Goods &amp; Merchandise</option></select></label>
+      <label>Harga (IDR)<input name="price" type="number" min="0" max="1000000000" step="1" required placeholder="150000"></label>
+      <label>URL atau path gambar<input name="image" type="text" maxlength="500" required placeholder="images/categories/figure.jpg"></label>
+      <div class="form-checks"><label class="checkbox-row"><input name="active" type="checkbox" checked><span>Aktif dan tampil di toko</span></label><label class="checkbox-row"><input name="featured" type="checkbox"><span>Produk unggulan</span></label></div>
+      <div class="dialog-actions"><button class="btn-light" type="button" data-dialog-close>Batal</button><button class="btn-primary" type="submit" data-save-product>Simpan produk</button></div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/auth-session.js?v=2"></script>
+  <script src="../assets/js/admin.js?v=3"></script>
 </body>
 </html>
-=======
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AKURO — Admin</title><link rel="stylesheet" href="../assets/css/admin.css"></head><body class="admin-page"><div class="admin-layout"><aside class="admin-sidebar"><a class="admin-brand" href="../index.html"><span class="brand-word">AKURO</span><small>STORE MANAGEMENT</small></a><nav class="admin-nav"><div class="nav-caption">TOKO</div><a class="nav-link active" href="#overview" data-nav="overview"><span class="nav-icon">◷</span> Ringkasan</a><a class="nav-link" href="#catalog" data-nav="catalog"><span class="nav-icon">▤</span> Produk <em data-nav-products>0</em></a><a class="nav-link" href="#orders" data-nav="orders"><span class="nav-icon">▧</span> Pesanan <em data-nav-orders>0</em></a><div class="nav-caption secondary">AKUN</div><a class="nav-link" href="../index.html"><span class="nav-icon">⌂</span> Buka storefront</a></nav><div class="sidebar-bottom"><div class="admin-user"><span class="user-avatar">AD</span><div><b>Administrator</b><small>Store owner</small></div></div><button data-admin-logout class="logout-btn">Keluar</button></div></aside><main class="admin-main"><header class="admin-header"><div><div class="eyebrow">AKURO / ADMINISTRASI</div><h1>Ringkasan toko</h1><p class="header-subtitle">Semua aktivitas toko dalam satu ruang kerja.</p></div><div class="header-actions"><span class="date-label" data-current-date></span><a class="btn-light" href="../index.html">Buka toko</a></div></header><div class="status-message" data-admin-status role="status"></div><section id="overview" class="metrics-grid"><article class="metric-card"><div class="metric-label">Total katalog</div><div class="metric-value" data-metric-products>0</div><div class="metric-foot">Produk tersimpan</div></article><article class="metric-card"><div class="metric-label">Produk aktif</div><div class="metric-value" data-metric-active>0</div><div class="metric-foot">Terlihat di storefront</div></article><article class="metric-card"><div class="metric-label">Pesanan masuk</div><div class="metric-value" data-metric-orders>0</div><div class="metric-foot">Semua status</div></article><article class="metric-card revenue-card"><div class="metric-label">Total nilai pesanan</div><div class="metric-value compact" data-metric-revenue>Rp 0</div><div class="metric-foot">Akumulasi nilai order</div></article></section><section class="panel catalog-panel" id="catalog"><div class="panel-heading"><div><div class="eyebrow">CATALOG</div><h2>Produk</h2><p class="panel-subtitle">Atur katalog, harga dan status publikasi.</p></div><div class="heading-actions"><button class="btn-light" data-export-products>Ekspor CSV</button><button class="btn-primary" data-product-add>Tambah produk</button></div></div><div class="catalog-tools"><label class="search-box"><span>⌕</span><input data-product-search placeholder="Cari nama produk, kategori atau slug"></label><select data-product-filter><option value="all">Semua produk</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select><select data-category-filter><option value="all">Semua kategori</option><option value="Figure & Model Kit">Figure & Model Kit</option><option value="Goods & Merchandise">Goods & Merchandise</option></select></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>KATEGORI</th><th>HARGA</th><th>STATUS</th><th>UNGGAULAN</th><th></th></tr></thead><tbody data-products-body></tbody></table></div><div class="table-footer"><span data-product-count>0 produk</span><span data-product-pagination>Semua item</span></div></section><section class="panel orders-panel" id="orders"><div class="panel-heading"><div><div class="eyebrow">TRANSAKSI</div><h2>Pesanan</h2><p class="panel-subtitle">Tinjau detail dan perbarui status order.</p></div><button class="btn-light" data-export-orders>Ekspor CSV</button></div><div class="catalog-tools order-tools"><label class="search-box"><span>⌕</span><input data-order-search placeholder="Cari ID pesanan atau pelanggan"></label><select data-order-filter><option value="all">Semua status</option><option value="pending">Pending</option><option value="confirmed">Dikonfirmasi</option><option value="fulfilled">Selesai</option><option value="cancelled">Dibatalkan</option></select></div><div class="orders-list" data-orders-list></div><div class="orders-footer"><span data-orders-summary>Pesanan</span><button data-refresh>Perbarui data</button></div></section><footer class="admin-footer">AKURO Admin <span>Pengelolaan toko</span></footer></main></div><dialog class="product-dialog" data-product-dialog><form data-product-form><button class="dialog-close" type="button" data-dialog-close aria-label="Tutup">×</button><div class="dialog-head"><div class="eyebrow">CATALOG EDITOR</div><h2 data-product-dialog-title>Tambah produk</h2><p>Detail item yang akan disimpan ke katalog.</p></div><input type="hidden" name="id"><label>Nama produk<input name="name" required minlength="2" maxlength="120" placeholder="Nama merchandise"></label><label>Kategori<select name="category" required><option value="">Pilih kategori</option><option>Figure & Model Kit</option><option>Goods & Merchandise</option></select></label><label>Harga (IDR)<input name="price" type="number" min="0" required placeholder="150000"></label><label>URL gambar<input name="image" required placeholder="images/produk.jpg atau https://"></label><label class="checkbox-row"><input name="active" type="checkbox" checked> Aktif — tampilkan di storefront</label><label class="checkbox-row"><input name="featured" type="checkbox"> Tandai sebagai produk unggulan</label><div class="dialog-actions"><button class="btn-light" type="button" data-dialog-close>Batal</button><button class="btn-primary" type="submit">Simpan perubahan</button></div></form></dialog><script src="../assets/js/auth-session.js"></script><script src="../assets/js/admin.js"></script></body></html>
->>>>>>> 6d7b40060d493b97362820c311a1c59ac5951bec
