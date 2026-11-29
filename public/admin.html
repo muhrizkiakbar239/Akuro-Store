@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=8">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=9">
 </head>
 <body class="admin-page">
   <div class="admin-layout-no-sidebar">
@@ -22,7 +22,11 @@
         <source src="../images/sound/backsound-admin.mp3" type="audio/mpeg">
       </audio>
       <span class="sr-only" id="admin-music-status" aria-live="polite"></span>
-      <section class="view-section">
+      <nav class="admin-section-nav" aria-label="Navigasi admin">
+        <a class="admin-tab active" href="#overview" data-nav="overview" aria-current="page">Homepage</a>
+        <a class="admin-tab" href="#catalog" data-nav="catalog">Produk</a>
+      </nav>
+      <section class="view-section" data-view="overview">
         <div class="admin-banner-layout">
           <div class="admin-side-banner admin-side-banner-left" aria-hidden="true">
             <video class="side-banner-video" autoplay muted loop playsinline>
@@ -41,6 +45,77 @@
           </div>
         </div>
       </section>
+      <section class="view-section admin-products-view" data-view="catalog" hidden aria-labelledby="products-title">
+        <div class="products-heading">
+          <div>
+            <p class="eyebrow">KELOLA TOKO</p>
+            <h1 id="products-title">Produk</h1>
+            <p class="header-subtitle">Tambah, edit, dan atur produk yang tampil di toko.</p>
+          </div>
+          <div class="products-heading-actions">
+            <button class="btn-light" type="button" data-refresh-products>Muat ulang</button>
+            <button class="btn-primary" type="button" data-add-product>+ Tambah produk</button>
+          </div>
+        </div>
+        <div class="products-toolbar">
+          <label class="search-box" for="product-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="product-search" type="search" placeholder="Cari nama atau kategori produk">
+          </label>
+        </div>
+        <p class="products-status" data-products-status role="status" aria-live="polite"></p>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table products-table">
+              <thead>
+                <tr>
+                  <th scope="col">PRODUK</th>
+                  <th scope="col">KATEGORI</th>
+                  <th scope="col">HARGA</th>
+                  <th scope="col">STATUS</th>
+                  <th scope="col">UNGGULAN</th>
+                  <th scope="col">AKSI</th>
+                </tr>
+              </thead>
+              <tbody data-products-list>
+                <tr><td class="empty-cell" colspan="6">Pilih menu Produk untuk memuat data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="product-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+        <form class="product-form" data-product-form>
+          <button class="dialog-close" type="button" data-close-product-dialog aria-label="Tutup">×</button>
+          <div class="dialog-head">
+            <p class="eyebrow">KATALOG AKURO</p>
+            <h2 id="product-dialog-title" data-product-dialog-title>Tambah produk</h2>
+            <p>Lengkapi detail produk di bawah ini.</p>
+          </div>
+          <input type="hidden" name="id">
+          <label for="product-name">Nama produk</label>
+          <input id="product-name" name="name" type="text" minlength="2" maxlength="120" required>
+          <label for="product-category">Kategori</label>
+          <select id="product-category" name="category" required>
+            <option value="Figure &amp; Model Kit">Figure &amp; Model Kit</option>
+            <option value="Goods &amp; Merchandise">Goods &amp; Merchandise</option>
+          </select>
+          <label for="product-price">Harga (Rp)</label>
+          <input id="product-price" name="price" type="number" min="0" max="1000000000" step="1" required>
+          <label for="product-image">Path gambar atau URL HTTPS</label>
+          <input id="product-image" name="image" type="text" maxlength="500" placeholder="images/produk.jpg" required>
+          <div class="form-checks">
+            <label class="checkbox-row"><input name="active" type="checkbox" checked><span>Produk aktif</span></label>
+            <label class="checkbox-row"><input name="featured" type="checkbox"><span>Produk unggulan</span></label>
+          </div>
+          <p class="product-form-status" data-product-form-status role="alert" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="btn-light" type="button" data-cancel-product>Batalkan</button>
+            <button class="btn-primary" type="submit" data-save-product>Simpan produk</button>
+          </div>
+        </form>
+      </dialog>
     </main>
   </div>
   <script>
@@ -72,5 +147,7 @@
       musicStatus.textContent = 'File musik gagal dimuat.';
     });
   </script>
+  <script src="../assets/js/auth-session.js"></script>
+  <script src="../assets/js/admin-products.js"></script>
 </body>
 </html>

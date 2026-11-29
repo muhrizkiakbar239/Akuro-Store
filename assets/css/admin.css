@@ -50,6 +50,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-music-toggle:focus-visible { outline: 3px solid #aa91cc; outline-offset: 3px; }
 .admin-music-pause-icon, .admin-music-toggle[aria-pressed="true"] .admin-music-play-icon { display: none; }
 .admin-music-toggle[aria-pressed="true"] .admin-music-pause-icon { display: block; }
+.admin-section-nav { width: min(1100px, 100%); margin: 0 auto 20px; display: flex; gap: 8px; }
+.admin-tab { min-height: 36px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px; color: #777183; font-size: 11px; font-weight: 600; text-decoration: none; transition: background .18s ease, color .18s ease; }
+.admin-tab:hover { color: var(--purple-dark); background: #f7f4fa; }
+.admin-tab.active { color: #63438c; background: #f0eafa; }
+.admin-products-view { width: min(1100px, 100%); margin: 0 auto; }
+.products-heading { margin-bottom: 17px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.products-heading h1 { margin: 6px 0 5px; font: 800 clamp(25px, 2.8vw, 32px)/1.15 Manrope, sans-serif; letter-spacing: -.05em; }
+.products-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.products-toolbar { max-width: 440px; margin-bottom: 12px; }
+.products-status { min-height: 17px; margin: 0 0 8px; color: #718b7d; font-size: 10px; }
+.products-status:empty { min-height: 0; margin: 0; }
+.products-status.is-error, .product-form-status { color: var(--red); }
+.products-table { min-width: 800px; }
+.products-table .table-actions { justify-content: flex-end; }
 .admin-header { min-height: 75px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
 .eyebrow { color: #9178ad; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
 .eyebrow span { padding: 0 3px; color: #c3bacd; }
@@ -208,6 +222,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 480px) {
   .admin-main { padding-right: 12px; padding-left: 12px; }
   .admin-music-toggle { width: 42px; height: 42px; top: 13px; right: 13px; }
+  .admin-section-nav { margin-bottom: 15px; }
+  .products-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .admin-header { gap: 10px; }
   .admin-header h1 { font-size: 23px; }
   .header-subtitle { max-width: 220px; font-size: 10px; }
