@@ -61,27 +61,33 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-music-toggle:focus-visible { outline: 3px solid #aa91cc; outline-offset: 3px; }
 .admin-music-pause-icon, .admin-music-toggle[aria-pressed="true"] .admin-music-play-icon { display: none; }
 .admin-music-toggle[aria-pressed="true"] .admin-music-pause-icon { display: block; }
-.admin-products-view { width: min(1100px, 100%); margin: 34px auto 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.admin-products-view { width: min(1120px, 100%); margin: 30px auto 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .products-heading { margin-bottom: 17px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .products-heading h1 { margin: 6px 0 5px; font: 800 clamp(25px, 2.8vw, 32px)/1.15 Manrope, sans-serif; letter-spacing: -.05em; }
 .section-title { margin: 6px 0 5px; font: 800 clamp(25px, 2.8vw, 32px)/1.15 Manrope, sans-serif; letter-spacing: -.05em; }
 .products-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.products-toolbar { max-width: 440px; margin-bottom: 12px; }
-.admin-orders-view { width: min(1100px, 100%); margin: 34px auto 0; padding-top: 24px; border-top: 1px solid var(--line); }
-.orders-toolbar { margin-bottom: 12px; display: flex; gap: 9px; }
+.products-toolbar { max-width: 440px; margin-bottom: 14px; }
+.admin-orders-view { width: min(1120px, 100%); margin: 30px auto 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.orders-toolbar { margin-bottom: 14px; display: flex; gap: 9px; }
 .orders-toolbar .search-box { max-width: 440px; }
 .order-status-filter { min-width: 150px; height: 38px; padding: 0 30px 0 11px; border: 1px solid #eae7ee; border-radius: 9px; color: #6f6878; background: #fff; font-size: 10px; }
 .orders-status { min-height: 17px; margin: 0 0 8px; color: #718b7d; font-size: 10px; }
 .orders-status:empty { min-height: 0; margin: 0; }
 .orders-status.is-error { color: var(--red); }
-.admin-orders-table { min-width: 850px; }
+.admin-orders-table { min-width: 850px; table-layout: fixed; }
+.order-col-reference { width: 15%; }
+.order-col-customer { width: 21%; }
+.order-col-items { width: 34%; }
+.order-col-total { width: 14%; }
+.order-col-status { width: 16%; }
 .admin-orders-table td { vertical-align: middle; }
+.admin-orders-table th:nth-child(4), .admin-orders-table td:nth-child(4) { text-align: right; }
 .order-reference strong, .order-reference small { display: block; }
 .order-reference strong { color: #51435f; font-size: 10px; letter-spacing: .04em; }
 .order-reference small { margin-top: 4px; color: #a39daa; font-size: 8px; }
 .order-customer-name { color: #514a58; font-weight: 600; }
 .order-item-summary { max-width: 300px; overflow: hidden; color: #797382; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
-.order-status-select { min-width: 132px; height: 32px; padding: 0 25px 0 9px; border: 1px solid #e8e3ed; border-radius: 8px; color: #685c74; background: #fff; font-size: 9px; cursor: pointer; }
+.order-status-select { width: 142px; max-width: 100%; height: 34px; padding: 0 25px 0 9px; border: 1px solid #e8e3ed; border-radius: 8px; color: #685c74; background: #fff; font-size: 9px; cursor: pointer; }
 .order-status-select:disabled { opacity: .65; cursor: wait; }
 .order-status-select.status-pending { color: #92733b; background: #faf3e5; }
 .order-status-select.status-confirmed, .order-status-select.status-fulfilled { color: #348163; background: #e9f4ee; }
@@ -136,6 +142,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .metric-revenue { border-color: #e8e0ef; background: linear-gradient(145deg, #fff, #f8f4fb); }
 
 .panel { margin-bottom: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 6px 24px #35254106; }
+.admin-products-view .panel, .admin-orders-view .panel { border-radius: 14px; box-shadow: 0 4px 18px #35254105; }
 .panel-heading { min-height: 92px; padding: 19px 21px 16px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .panel-heading h2 { margin: 5px 0 4px; font: 700 18px Manrope, sans-serif; letter-spacing: -.04em; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: #715292; font-size: 10px; font-weight: 600; text-decoration: none; white-space: nowrap; }
@@ -153,6 +160,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .data-table th:first-child, .data-table td:first-child { padding-left: 21px; }
 .data-table th:last-child, .data-table td:last-child { padding-right: 21px; }
 .data-table td { padding: 12px 14px; border-top: 1px solid #f1eff3; color: #797382; font-size: 10px; white-space: nowrap; }
+.admin-products-view .data-table tbody tr:hover td, .admin-orders-view .data-table tbody tr:hover td { background: #fcfbfd; }
 .products-table { min-width: 770px; }
 .orders-table { min-width: 630px; }
 .product-cell { min-width: 175px; display: flex; align-items: center; gap: 10px; }
