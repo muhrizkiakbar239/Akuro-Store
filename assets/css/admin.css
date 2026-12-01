@@ -46,18 +46,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .admin-main { width: min(1540px, 100%); min-width: 0; margin: 0 auto; padding: 24px clamp(22px, 4vw, 58px) 25px; }
 .admin-topbar { min-height: 58px; margin-bottom: 16px; padding-bottom: 14px; display: flex; align-items: center; gap: 17px; border-bottom: 1px solid var(--line); }
-.admin-brand-lockup { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.admin-brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid #745b91; border-radius: 12px; color: #fff; background: linear-gradient(145deg, #332641, #77599d); box-shadow: 0 5px 13px #65478520; font: 800 19px Manrope, sans-serif; }
-.admin-brand-copy strong, .admin-brand-copy small { display: block; }
-.admin-brand-copy strong { color: #382d42; font: 800 13px Manrope, sans-serif; letter-spacing: .12em; }
-.admin-brand-copy small { margin-top: 3px; color: #9c92a5; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.admin-brand-lockup { flex: 0 0 auto; color: #111; font: 800 17px Manrope, sans-serif; letter-spacing: .12em; }
 .admin-topbar-divider { width: 1px; height: 30px; background: #e8e3ed; }
 .admin-topbar-context { margin: 0; display: grid; gap: 3px; }
 .admin-topbar-context span { color: #9a8ba9; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
 .admin-topbar-context strong { color: #4a4351; font-size: 11px; font-weight: 600; }
 .admin-topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 9px; }
-.admin-orders-shortcut { color: #715292; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.admin-orders-shortcut:hover { color: #39294a; }
 .admin-store-return { min-height: 39px; padding: 0 14px; position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #e8e3ed; border-radius: 11px; color: #63438c; background: #fff; box-shadow: 0 4px 13px #3525410d; font-size: 10px; font-weight: 700; text-decoration: none; transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease; }
 .admin-store-return::before { position: absolute; inset: 0; content: ""; transform: translateX(-102%); background: linear-gradient(135deg, #44314f, #745396); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .admin-store-return span { position: relative; z-index: 1; transition: color .2s ease; }
@@ -257,12 +251,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 480px) {
   .admin-main { padding: 15px 12px 19px; }
   .admin-topbar { min-height: 48px; margin-bottom: 13px; padding-bottom: 11px; gap: 9px; }
-  .admin-brand-mark { width: 35px; height: 35px; border-radius: 11px; }
-  .admin-brand-copy strong { font-size: 12px; }
   .admin-topbar-context { display: none; }
   .admin-topbar-divider { display: none; }
   .admin-topbar-actions { gap: 6px; }
-  .admin-orders-shortcut { display: none; }
   .admin-store-return { min-height: 36px; padding: 0 10px; font-size: 9px; }
   .admin-music-toggle { width: 36px; height: 36px; border-radius: 11px; }
   .admin-products-view { margin-top: 28px; padding-top: 20px; }
