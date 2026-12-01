@@ -9,16 +9,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=10">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=11">
 </head>
 <body class="admin-page">
   <div class="admin-layout-no-sidebar">
     <main class="admin-main">
-      <a class="admin-store-return" href="../index.html"><span>Kembali ke toko</span></a>
-      <button class="admin-music-toggle" type="button" aria-label="Putar musik" aria-pressed="false" title="Putar musik">
-        <span class="admin-music-play-icon" aria-hidden="true">▶</span>
-        <span class="admin-music-pause-icon" aria-hidden="true">Ⅱ</span>
-      </button>
+      <header class="admin-topbar">
+        <div class="admin-brand-lockup">
+          <span class="admin-brand-mark" aria-hidden="true">A</span>
+          <span class="admin-brand-copy"><strong>AKURO</strong><small>ADMIN PANEL</small></span>
+        </div>
+        <div class="admin-topbar-divider" aria-hidden="true"></div>
+        <p class="admin-topbar-context"><span>RUANG KERJA</span><strong>Kelola toko</strong></p>
+        <div class="admin-topbar-actions">
+          <a class="admin-store-return" href="../index.html"><span>Kembali ke toko</span></a>
+          <button class="admin-music-toggle" type="button" aria-label="Putar musik" aria-pressed="false" title="Putar musik">
+            <span class="admin-music-play-icon" aria-hidden="true">▶</span>
+            <span class="admin-music-pause-icon" aria-hidden="true">Ⅱ</span>
+          </button>
+        </div>
+      </header>
       <audio id="admin-background-music" loop preload="none">
         <source src="../images/sound/backsound-admin.mp3" type="audio/mpeg">
       </audio>
