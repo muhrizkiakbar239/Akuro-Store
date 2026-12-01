@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/admin.css?v=11">
+  <link rel="stylesheet" href="../assets/css/admin.css?v=12">
 </head>
 <body class="admin-page">
   <div class="admin-layout-no-sidebar">
@@ -22,6 +22,7 @@
         <div class="admin-topbar-divider" aria-hidden="true"></div>
         <p class="admin-topbar-context"><span>RUANG KERJA</span><strong>Kelola toko</strong></p>
         <div class="admin-topbar-actions">
+          <a class="admin-orders-shortcut" href="#orders-title">Kelola pesanan</a>
           <a class="admin-store-return" href="../index.html"><span>Kembali ke toko</span></a>
           <button class="admin-music-toggle" type="button" aria-label="Putar musik" aria-pressed="false" title="Putar musik">
             <span class="admin-music-play-icon" aria-hidden="true">▶</span>
@@ -86,6 +87,51 @@
               </thead>
               <tbody data-products-list>
                 <tr><td class="empty-cell" colspan="6">Memuat produk…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="admin-orders-view" aria-labelledby="orders-title">
+        <div class="products-heading">
+          <div>
+            <p class="eyebrow">TRANSAKSI TOKO</p>
+            <h2 class="section-title" id="orders-title">Pesanan</h2>
+            <p class="header-subtitle">Pantau pesanan pelanggan dan perbarui status pemrosesannya.</p>
+          </div>
+          <div class="products-heading-actions">
+            <button class="btn-light" type="button" data-refresh-orders>Muat ulang</button>
+          </div>
+        </div>
+        <div class="orders-toolbar">
+          <label class="search-box" for="order-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="order-search" type="search" placeholder="Cari ID, nama pelanggan, atau produk">
+          </label>
+          <label class="sr-only" for="order-status-filter">Filter status pesanan</label>
+          <select class="order-status-filter" id="order-status-filter">
+            <option value="">Semua status</option>
+            <option value="pending">Menunggu</option>
+            <option value="confirmed">Dikonfirmasi</option>
+            <option value="fulfilled">Selesai</option>
+            <option value="cancelled">Dibatalkan</option>
+          </select>
+        </div>
+        <p class="orders-status" data-orders-status role="status" aria-live="polite"></p>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table admin-orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">PESANAN</th>
+                  <th scope="col">PELANGGAN</th>
+                  <th scope="col">ITEM</th>
+                  <th scope="col">TOTAL</th>
+                  <th scope="col">STATUS</th>
+                </tr>
+              </thead>
+              <tbody data-orders-list>
+                <tr><td class="empty-cell" colspan="5">Memuat pesanan…</td></tr>
               </tbody>
             </table>
           </div>
@@ -156,5 +202,6 @@
   </script>
   <script src="../assets/js/auth-session.js"></script>
   <script src="../assets/js/admin-products.js"></script>
+  <script src="../assets/js/admin-orders.js"></script>
 </body>
 </html>
